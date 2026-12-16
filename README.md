@@ -15,6 +15,13 @@ The document is writting using DocBook 4.5. To convert it into a more use-friend
 appropriate tool chain is needed. I use the commercial [\<oXygen/\>](https://www.oxygenxml.com/) XML
 editor.
 
+## License
+
+Copyright © 2026 Peter Chapin
+
+This work is licensed under the
+[Creative Commons Attribution-ShareAlike 4.0 International License](LICENSE).
+
 Peter Chapin  
 spicacality@kelseymountain.org  
 
