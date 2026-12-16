@@ -11,11 +11,11 @@
 
   <para>This section describes the basics of using the command processor called the Bourne Shell
     (hereafter simply called "the shell"). Note that although the Bourne Shell is the standard
-    command processor on many Unix systems, it is possible to use other shells under Unix. Three
-    of the more popular alternatives are the C Shell (<command>csh</command>), the Korn Shell
-      (<command>ksh</command>), and the Bourne Again Shell (<command>bash</command>). Of these,
-    the Korn Shell and the Bourne Again Shell are upwardly compatible with the Bourne Shell. It is
-    also possible to use the Bourne Shell under other operating systems. For example, Windows
+    command processor on many Unix systems, it is possible to use other shells under Unix. Three of
+    the more popular alternatives are the C Shell (<command>csh</command>), the Korn Shell
+      (<command>ksh</command>), and the Bourne Again Shell (<command>bash</command>). Of these, the
+    Korn Shell and the Bourne Again Shell are upwardly compatible with the Bourne Shell. It is also
+    possible to use the Bourne Shell under other operating systems. For example, Windows
     implementations of the Bourne Shell exist. This document assumes you are using the shell under
     Unix.</para>
 
@@ -40,9 +40,9 @@ $
       secondary prompt (a <literal>&gt;</literal>) while it collected the entire command.</para>
 
     <para>There is no limit to the size of the command or the number of lines or the number of
-      nested control structures that the shell can accept interactively. However, you can only
-      edit the current line. Once you've typed ENTER, that line is committed. You won't want to
-      enter huge commands interactively unless you are a shell virtuoso.</para>
+      nested control structures that the shell can accept interactively. However, you can only edit
+      the current line. Once you've typed ENTER, that line is committed. You won't want to enter
+      huge commands interactively unless you are a shell virtuoso.</para>
 
     <para>For more complex operations, you will want to create a shell script. This is a text file
       that contains the commands you want executed. The first line of the file should be</para>
@@ -51,18 +51,18 @@ $
 #!/bin/sh
 </programlisting>
 
-    <para>This line informs the operating system which program will handle the script. For
-      example, if the first line looked like <literal>#!/bin/csh</literal>, the C Shell would be
-      used to handle the script. As a result you can run scripts for other shells than the one you
-      are currently using.</para>
+    <para>This line informs the operating system which program will handle the script. For example,
+      if the first line looked like <literal>#!/bin/csh</literal>, the C Shell would be used to
+      handle the script. As a result you can run scripts for other shells than the one you are
+      currently using.</para>
 
     <para>In a shell script, all material on a line after a <literal>#</literal> character is
-      ignored (except for the first line, as described above). Use this feature to include
-      comments in your script.</para>
+      ignored (except for the first line, as described above). Use this feature to include comments
+      in your script.</para>
 
     <para>Before the shell can execute a script, you must have execute permission on the file
-      containing the script. You can grant yourself execute permission using the chmod program.
-      The easiest way is to use <command>chmod</command>'s symbolic mode:</para>
+      containing the script. You can grant yourself execute permission using the chmod program. The
+      easiest way is to use <command>chmod</command>'s symbolic mode:</para>
 
     <screen>
 $ chmod u+x scriptfile
@@ -84,8 +84,8 @@ $ chmod ug+x scriptfile
 
     <para>to do both the user and the group at the same time.</para>
 
-    <para>Once you have execute permission to a file, you don't normally need to set it again
-      after editing or copying the file.</para>
+    <para>Once you have execute permission to a file, you don't normally need to set it again after
+      editing or copying the file.</para>
 
   </section>
 
@@ -123,9 +123,9 @@ $ unset NAME
 $
 </screen>
 
-    <para>If you wish to use a shell variable (either in a script or at the command prompt) you
-      must preceed it's name with a <literal>$</literal>. The <literal>$</literal> causes the
-      shell to expand the variable into its value. For example</para>
+    <para>If you wish to use a shell variable (either in a script or at the command prompt) you must
+      preceed its name with a <literal>$</literal>. The <literal>$</literal> causes the shell to
+      expand the variable into its value. For example</para>
 
     <screen>
 $ NAME=Peter
@@ -149,8 +149,8 @@ $
     <para>Here the shell knows the <literal>$</literal> only applies to the text BACKUP. The
         <literal>/</literal> character must terminate the name of the shell variable.</para>
 
-    <para>If you want to put the expansion of a shell variable right next to other letters, you
-      can enclose the name of the shell variable inside a <literal>{...}</literal> pair. For
+    <para>If you want to put the expansion of a shell variable right next to other letters, you can
+      enclose the name of the shell variable inside a <literal>{...}</literal> pair. For
       example</para>
 
     <screen>
@@ -171,9 +171,9 @@ $
       previously created is not present. Type <command>exit</command> to terminate the second
       shell.</para>
 
-    <para>The feature means that shell variables you create in scripts will not be present when
-      the script terminates. This is because scripts are actually run in a child shell (exception:
-      if you use the dot command, the script runs in the current shell. For example</para>
+    <para>The feature means that shell variables you create in scripts will not be present when the
+      script terminates. This is because scripts are actually run in a child shell (exception: if
+      you use the dot command, the script runs in the current shell. For example</para>
 
     <screen>
 $ . scriptfile
@@ -183,9 +183,9 @@ $ . scriptfile
       terminates).</para>
 
     <para>In Unix, every process has an environment. The environment of a parent process is
-      inherited by the child process. Thus information placed into the environment by the parent
-      can be referenced by the child (but not visa versa). The shell allows you to name certain
-      shell variables as environment variables. This is done with the export command.</para>
+      inherited by the child process. Thus information placed into the environment by the parent can
+      be referenced by the child (but not visa versa). The shell allows you to name certain shell
+      variables as environment variables. This is done with the export command.</para>
 
     <screen>
 $ NAME=Peter
@@ -193,9 +193,9 @@ $ export NAME
 $
 </screen>
 
-    <para>Now the shell variable NAME is part of the environment. It's value is accessible in
-      child processes. To see what is part of your environment, type <command>export</command>
-      alone at the prompt.</para>
+    <para>Now the shell variable NAME is part of the environment. It's value is accessible in child
+      processes. To see what is part of your environment, type <command>export</command> alone at
+      the prompt.</para>
 
     <screen>
 $ export
@@ -208,13 +208,13 @@ $
     <para>Normally the PATH variable is part of the environment. This allows child shells to find
       commands the same was as the parent does. The TERM variable usually contains the name of the
       terminal you are using. This is used by child programs to manage the display. The EDITOR
-      variable is often used by programs to locate a text editor. In this way you can use the
-      editor of your choice with programs that need editor support.</para>
+      variable is often used by programs to locate a text editor. In this way you can use the editor
+      of your choice with programs that need editor support.</para>
 
     <para>There are several predefined shell variables that are set when you login or at other
-      times. You can define any others you would like to use in your profile shell script
-      (executed within the login shell before it prints the first prompt). Your profile login
-      script is in the file .profile in your home directory.</para>
+      times. You can define any others you would like to use in your profile shell script (executed
+      within the login shell before it prints the first prompt). Your profile login script is in the
+      file .profile in your home directory.</para>
 
     <para>Here is a list of the important predefined shell variables.</para>
 
@@ -296,10 +296,10 @@ $
     <para>This list is not complete.</para>
 
     <para>Note that there exists a <command>shift</command> command that is very useful within
-      scripts. It causes the value of $1 to be forgotten. The value of $2 is put into $1, the
-      value of $3 is put into $2, and so forth. The value of $# is adjusted. Using this feature, a
-      script can loop over all its command line arguments without concern for the exact number of
-      such arguments. For example</para>
+      scripts. It causes the value of $1 to be forgotten. The value of $2 is put into $1, the value
+      of $3 is put into $2, and so forth. The value of $# is adjusted. Using this feature, a script
+      can loop over all its command line arguments without concern for the exact number of such
+      arguments. For example</para>
 
     <programlisting>
 # Inside a script file...
@@ -310,8 +310,8 @@ do
 done
 </programlisting>
 
-    <para>Even though the commands inside the loop process just $1, each argument is brought into
-      $1 one at a time due to the shift.</para>
+    <para>Even though the commands inside the loop process just $1, each argument is brought into $1
+      one at a time due to the shift.</para>
 
     <para>Another technique for doing this is</para>
 
@@ -369,16 +369,15 @@ $ rm '|&lt;*&gt;|'
     <para>deletes the file named <filename>|&lt;*&gt;|</filename>. The special meaning associated
       with '&gt;', '&lt;', '|', and '*' have been disabled within the single quotes.</para>
 
-    <para>The single quotes does not disable the special meaning of '\', however. For
-      example</para>
+    <para>The single quotes does not disable the special meaning of '\', however. For example</para>
 
     <screen>
 $ rm 'I\'m done'
 </screen>
 
-    <para>deletes the file named <filename>I'm done</filename>. The special meaning of the
-      backslash is still active and thus the special meaning of the single quote just before the
-      'm' is disabled. Only a backslash can disable the special meaning of a backslash.</para>
+    <para>deletes the file named <filename>I'm done</filename>. The special meaning of the backslash
+      is still active and thus the special meaning of the single quote just before the 'm' is
+      disabled. Only a backslash can disable the special meaning of a backslash.</para>
 
     <para>Note that the single quotes does disable the special meaning of the newline character.
       Thus</para>
@@ -395,10 +394,10 @@ The output appears below.
 $
 </screen>
 
-    <para>Double quotes can be used instead of single quotes. However, double quotes do not
-      disable the special meaning of <literal>$</literal> nor of backslash. Since
-        <literal>$</literal> is still handled within double quoted strings, you can cause shell
-      variable expansions to occur in quoted material. For example</para>
+    <para>Double quotes can be used instead of single quotes. However, double quotes do not disable
+      the special meaning of <literal>$</literal> nor of backslash. Since <literal>$</literal> is
+      still handled within double quoted strings, you can cause shell variable expansions to occur
+      in quoted material. For example</para>
 
     <screen>
 $ NAME=Peter
@@ -429,11 +428,11 @@ $ grep 'Peter' afile.txt
 </screen>
 
     <para>will search <filename>afile.txt</filename> for all lines that contain "Peter." In this
-      case, the quoting is not necessary. However, there is no harm in quoting a character that
-      does not need quoting; it is sometimes done anyway.</para>
+      case, the quoting is not necessary. However, there is no harm in quoting a character that does
+      not need quoting; it is sometimes done anyway.</para>
 
-    <para>It is also possible to place the standard output of a command onto the command line.
-      This is done using back quotes. For example</para>
+    <para>It is also possible to place the standard output of a command onto the command line. This
+      is done using back quotes. For example</para>
 
     <screen>
 $ cat afile.txt
@@ -441,17 +440,17 @@ user1 user2 user3 user4
 $ mail `cat afile.txt`
 </screen>
 
-    <para>When the shell sees the back quotes it will execute the contained text (in a subshell)
-      and place the standard output of the command back onto the command line to replace the back
-      quoted material. In the example above, the mail command gets run with user1... user4 as
+    <para>When the shell sees the back quotes it will execute the contained text (in a subshell) and
+      place the standard output of the command back onto the command line to replace the back quoted
+      material. In the example above, the mail command gets run with user1... user4 as
       arguments.</para>
 
     <para>When the replacement of text is done, newlines in the standard output of the command are
       replaced with spaces. Thus if the command produces multiline output, all the text on the
       various lines gets folded into a single command line.</para>
 
-    <para>Since the shell executes a subshell to process the command, there is no limit to what
-      can be accomplished inside the back quotes. In particular I/O redirection can be done. For
+    <para>Since the shell executes a subshell to process the command, there is no limit to what can
+      be accomplished inside the back quotes. In particular I/O redirection can be done. For
       example</para>
 
     <screen>
@@ -548,8 +547,8 @@ $ rm *
       match that specification.</para>
 
     <para>Be sure you realize that the '*' in the example above is interpreted by the shell. That
-      is, the shell finds all matching files and replaces the '*' on the command line with a list
-      of the names. The rm program does not realize that you used a wildcard.</para>
+      is, the shell finds all matching files and replaces the '*' on the command line with a list of
+      the names. The rm program does not realize that you used a wildcard.</para>
 
     <para>Thus if you want to handle wildcards in your own programs, all you need to do is be sure
       your program can process a list of file names off the command line. The shell will take it
@@ -561,8 +560,8 @@ $ rm *
 $ rm memo?
 </screen>
 
-    <para>The shell will produce a list of file names that start with <filename>memo</filename>
-      and have one additional character at the end of their name. Thus the file
+    <para>The shell will produce a list of file names that start with <filename>memo</filename> and
+      have one additional character at the end of their name. Thus the file
         <filename>memo_list</filename> would not be matched while <filename>memox</filename> would
       be matched.</para>
 
@@ -590,11 +589,11 @@ $ rm doc[A-Z].rev.[0-9]
 </screen>
 
     <para>Normally you use directories to partition your files into managable groups. However, if
-      you also use sensible naming conventions for your files (distinctive extensions or
-      prefixes), you can refer to different file sets within one directory using wildcard
-      characters. For example, suppose I gave all my memos a <filename>.mmo</filename> extension.
-      Then I could extract all the memos from a directory and move them into a
-        <filename>$HOME/memos</filename> directory with a command such as</para>
+      you also use sensible naming conventions for your files (distinctive extensions or prefixes),
+      you can refer to different file sets within one directory using wildcard characters. For
+      example, suppose I gave all my memos a <filename>.mmo</filename> extension. Then I could
+      extract all the memos from a directory and move them into a <filename>$HOME/memos</filename>
+      directory with a command such as</para>
 
     <screen>
 $ mv *.mmo $HOME/memos
@@ -609,10 +608,10 @@ $ mv *.mmo $HOME/memos
   <section>
     <title>I/O Redirection</title>
 
-    <para>One of the shell's most important features is it's ability to redirect the standard
-      input and standard output of any program. Programs that ordinarly write to the screen can
-      have that output sent to a file. Programs that ordinarly read from the keyboard can have
-      their input redirected from a file. For example</para>
+    <para>One of the shell's most important features is it's ability to redirect the standard input
+      and standard output of any program. Programs that ordinarly write to the screen can have that
+      output sent to a file. Programs that ordinarly read from the keyboard can have their input
+      redirected from a file. For example</para>
 
     <screen>
 $ prog >afile.txt
@@ -648,8 +647,8 @@ $ prog &gt; afile.txt &lt; bfile.txt arg1
     <para>all do the same thing.</para>
 
     <para>Ordinarily when output redirection is used, the shell truncates the output file to zero
-      size first if it already exists. Commonly you want to append the new output to the end of
-      the file. This can be done with the '&gt;&gt;' operator. For example</para>
+      size first if it already exists. Commonly you want to append the new output to the end of the
+      file. This can be done with the '&gt;&gt;' operator. For example</para>
 
     <screen>
 $ echo "Finished processing on `date`" &gt;&gt;$HOME/results
@@ -658,23 +657,23 @@ $ echo "Finished processing on `date`" &gt;&gt;$HOME/results
     <para>This saves the current date (and time) into the file <filename>results</filename> in the
       home directory. It adds a new record onto the end of any existing records.</para>
 
-    <para>Many Unix programs that process the data inside files will accept the name of the
-      file(s) to process on the command line. If there are no such names presented, a typical Unix
-      program will process whatever it finds at its standard input. Consider the commands below.
-      They both search the file <filename>afile.txt</filename> looking for lines that contain the
-      string "Peter."</para>
+    <para>Many Unix programs that process the data inside files will accept the name of the file(s)
+      to process on the command line. If there are no such names presented, a typical Unix program
+      will process whatever it finds at its standard input. Consider the commands below. They both
+      search the file <filename>afile.txt</filename> looking for lines that contain the string
+      "Peter."</para>
 
     <screen>
 $ grep 'Peter'   afile.txt
 $ grep 'Peter' &lt; afile.txt
 </screen>
 
-    <para>In the second case, the <command>grep</command> command does not see any file name on
-      the command line. It thus reads it's standard input (which happens to be the same file as
-      named in the first command).</para>
+    <para>In the second case, the <command>grep</command> command does not see any file name on the
+      command line. It thus reads it's standard input (which happens to be the same file as named in
+      the first command).</para>
 
-    <para>This behavior allows you to test a program without creating a special data file. Just
-      run it and type at it. For example</para>
+    <para>This behavior allows you to test a program without creating a special data file. Just run
+      it and type at it. For example</para>
 
     <screen>
 $ grep 'Peter'
@@ -692,32 +691,31 @@ $
     <para>The '^D' (control+D) causes the terminal to generate an EOF character. Notice how
         <command>grep</command> printed out lines that contained the string 'Peter.'</para>
 
-    <para>The shell allows you to direct the standard output of one program into the standard
-      input of another. This is done with the pipe operator '|.' This ability, coupled with the
-      behavior described above, makes the Unix system powerful. For example</para>
+    <para>The shell allows you to direct the standard output of one program into the standard input
+      of another. This is done with the pipe operator '|.' This ability, coupled with the behavior
+      described above, makes the Unix system powerful. For example</para>
 
     <screen>
 $ ls -l | grep '^d'
 </screen>
 
-    <para>This command displays all lines in the output of the <command>ls -l</command> command
-      that start with a 'd'. Such lines are entries for subdirectories.</para>
+    <para>This command displays all lines in the output of the <command>ls -l</command> command that
+      start with a 'd'. Such lines are entries for subdirectories.</para>
 
     <screen>
 $ who | wc -l
 </screen>
 
-    <para>This command sends the output of <command>who</command> to the word count program to
-      count the number of lines in <command>who</command>'s output. The result is a count of the
-      number of users logged into the system.</para>
+    <para>This command sends the output of <command>who</command> to the word count program to count
+      the number of lines in <command>who</command>'s output. The result is a count of the number of
+      users logged into the system.</para>
 
     <screen>
 $ prog args | mail pchapin
 </screen>
 
     <para>This command mails the output of the <command>prog</command> command to pchapin. This
-      works because the mail program accepts the message to be mailed at it's standard
-      input.</para>
+      works because the mail program accepts the message to be mailed at it's standard input.</para>
 
     <para>It is possible to redirect or pipe the output of entire loops. For example</para>
 
@@ -731,9 +729,8 @@ $
 </screen>
 
     <para>Note the redirection done after the 'done' keyword. All the output generated within the
-      loop (except for stuff explicitly redirected) is put into
-      <filename>$HOME/results</filename>. This is faster and cleaner than redirecting with append
-      each command within the loop.</para>
+      loop (except for stuff explicitly redirected) is put into <filename>$HOME/results</filename>.
+      This is faster and cleaner than redirecting with append each command within the loop.</para>
 
     <para>Pipes are also possible.</para>
 
@@ -761,15 +758,15 @@ $
 $ cd $HOME; ls -l | more; dostuff
 </screen>
 
-    <para>Often after changing the permissions on a file, you want to do a directory listing to
-      see if you did things right.</para>
+    <para>Often after changing the permissions on a file, you want to do a directory listing to see
+      if you did things right.</para>
 
     <screen>
 $ chmod u+x script; ls -l script
 </screen>
 
-    <para>You can arrange things so that a second command executes only if the first command
-      returns a successful status code (zero). For example</para>
+    <para>You can arrange things so that a second command executes only if the first command returns
+      a successful status code (zero). For example</para>
 
     <screen>
 $ prog1 &amp;&amp; prog2
@@ -786,8 +783,8 @@ $ prog1 &amp;&amp; prog2
 $ prog1 || prog2
 </screen>
 
-    <para>Here <command>prog2</command> is executed only if <command>prog1</command> fails. That
-      is the command stops after the first successful program.</para>
+    <para>Here <command>prog2</command> is executed only if <command>prog1</command> fails. That is
+      the command stops after the first successful program.</para>
 
     <para>You can force commands to be executed in a subshell by enclosing them in parenthesis.
       Since a subshell has it's own working directory and shell variables, this can be useful in
@@ -829,8 +826,8 @@ $ prog1; prog2 &gt; afile.txt
 $ (prog1; prog2) &gt; afile.txt
 </screen>
 
-    <para>In the first case only the output of <command>prog2</command> is redirected. In the
-      second case the output of both commands are redirected.</para>
+    <para>In the first case only the output of <command>prog2</command> is redirected. In the second
+      case the output of both commands are redirected.</para>
 
     <para>Since Unix is multitasking, it can run programs in the background while you enter
       additional commands. This is done by putting a '&amp;' character at the end of the command
@@ -842,18 +839,18 @@ $
 </screen>
 
     <para>Notice that in the example above, the standard output of the background command is still
-      the terminal. Thus any output produced by prog will be written directly on the terminal
-      right over whatever else you are doing. Since this is usually not desireable, you should
-      normally redirect the output of a background command.</para>
+      the terminal. Thus any output produced by prog will be written directly on the terminal right
+      over whatever else you are doing. Since this is usually not desireable, you should normally
+      redirect the output of a background command.</para>
 
     <screen>
 $ prog1 | prog2 &gt; afile.txt 2&gt; errors.txt &amp;
 $
 </screen>
 
-    <para>As you can see, pipelines can be run in the background. Also note that the standard
-      error file has also been redirected with the '2&gt;' operator. Thus error messages are
-      prevented from interrupting your foreground process also.</para>
+    <para>As you can see, pipelines can be run in the background. Also note that the standard error
+      file has also been redirected with the '2&gt;' operator. Thus error messages are prevented
+      from interrupting your foreground process also.</para>
 
     <para>It is possible to run multiple commands in the background by specifying a subshell or to
       run loops in the background (in which case a subshell is implicitly specified). For
@@ -887,11 +884,10 @@ $ if command
 $
 </screen>
 
-    <para>Note that 'fi' is used to terminate an 'if' block. 'Fi' is 'if' spelled
-      backwards.</para>
+    <para>Note that 'fi' is used to terminate an 'if' block. 'Fi' is 'if' spelled backwards.</para>
 
-    <para>The basic idea is simple. The command designated by <command>command</command> is run.
-      If that command returns a status value of zero, the commands past the 'then' get executed;
+    <para>The basic idea is simple. The command designated by <command>command</command> is run. If
+      that command returns a status value of zero, the commands past the 'then' get executed;
       otherwise they are skipped. The 'then' keyword plays the role of a command. Since multiple
       commands can be placed on the command line, another way to format the example above is
       as</para>
@@ -987,8 +983,8 @@ $
     <para>Note that spaces are important. The arguments to <command>test</command> are like any
       other program's arguments. <command>Test</command> is like any other program.</para>
 
-    <para>You can use the -o (OR) and the -a (AND) options of test to create more complex tests.
-      For example</para>
+    <para>You can use the -o (OR) and the -a (AND) options of test to create more complex tests. For
+      example</para>
 
     <screen>
 $ if test $X -eq $Y -a $A -eq $B; then
@@ -998,17 +994,17 @@ X == Y and A == B
 $
 </screen>
 
-    <para>You can use parenthesis to create even more complex tests. However, since parenthesis
-      are special to the shell, you must quote the parenthesis to prevent the shell from handling
-      them. The shell must pass the parenthesis to the test program. For example</para>
+    <para>You can use parenthesis to create even more complex tests. However, since parenthesis are
+      special to the shell, you must quote the parenthesis to prevent the shell from handling them.
+      The shell must pass the parenthesis to the test program. For example</para>
 
     <screen>
 $ if test \($X = $Y\) -o \($A != $B\); then
 ... etc.
 </screen>
 
-    <para>Since <command>test</command> is used so much, the shell has a special syntax for
-      invoking it. For example</para>
+    <para>Since <command>test</command> is used so much, the shell has a special syntax for invoking
+      it. For example</para>
 
     <screen>
 $ if [ $X -eq $Y ]; then ....
@@ -1016,8 +1012,8 @@ $ if [ $X -eq $Y ]; then ....
 $ if test $X -eq $Y; then ....
 </screen>
 
-    <para>Both the commands above are identical. The square bracket syntax is much easier to read.
-      I will use it from now on. Note that there must be a space immediately after the open square
+    <para>Both the commands above are identical. The square bracket syntax is much easier to read. I
+      will use it from now on. Note that there must be a space immediately after the open square
       bracket. For example</para>
 
     <screen>
@@ -1027,8 +1023,8 @@ $ if [$X = $Y]; then ....
 $
 </screen>
 
-    <para>The shell attempted to run the command <command>[prog</command>. The square bracket
-      alone signals the special test syntax. The spaces around the trailing ] are optional. For
+    <para>The shell attempted to run the command <command>[prog</command>. The square bracket alone
+      signals the special test syntax. The spaces around the trailing ] are optional. For
       consistency, they are usually included.</para>
 
     <para>The while loop follows many of the same rules and concepts developed above. Here is the
@@ -1042,8 +1038,7 @@ $ while command
 $
 </screen>
 
-    <para>Normally the command is an invocation of test with the special syntax. For
-      example</para>
+    <para>Normally the command is an invocation of test with the special syntax. For example</para>
 
     <screen>
 $ while [ $X -lt $Y ]; do ....
@@ -1062,8 +1057,8 @@ $
 
     <para>the loop body is skipped if <command>command</command> returns TRUE immediately.</para>
 
-    <para>Finally, the shell provides a case statement (similar in concept to C's switch
-      statement). Here is it's syntax</para>
+    <para>Finally, the shell provides a case statement (similar in concept to C's switch statement).
+      Here is it's syntax</para>
 
     <programlisting>
 case test-string in
@@ -1077,10 +1072,10 @@ esac
 </programlisting>
 
     <para>The 'test-string' is an arbitrary string of characters. The shell tries to match each of
-      the patterns to the test-string. When it finds a matching pattern, it executes commands up
-      to the ';;'. The patterns are tested in the order they appear. Furthermore, the shell uses
-      the wildcard matching syntax within the patterns. For example suppose the following appeared
-      in a script:</para>
+      the patterns to the test-string. When it finds a matching pattern, it executes commands up to
+      the ';;'. The patterns are tested in the order they appear. Furthermore, the shell uses the
+      wildcard matching syntax within the patterns. For example suppose the following appeared in a
+      script:</para>
 
     <programlisting>
 echo "Enter your response: \c"
@@ -1097,8 +1092,8 @@ esac
 </programlisting>
 
     <para>The script would assume you said "yes" to any response that started with a 'y' (upper or
-      lower case). If your response started with an 'n', the shell would assume "no." Otherwise
-      the shell prints an error message.</para>
+      lower case). If your response started with an 'n', the shell would assume "no." Otherwise the
+      shell prints an error message.</para>
 
     <para>In addition, you can join several patterns with a logical OR operator (|). For
       example:</para>
@@ -1118,17 +1113,17 @@ esac
   <section>
     <title>Arithmetic</title>
 
-    <para>The Bourne Shell has no built in ability to do arithmetic calculations. In contrast the
-      C Shell, the Korn Shell, and Bash all have such an ability. However, the Bourne Shell can
-      make use of the external program <command>expr</command> to do such calculations.</para>
+    <para>The Bourne Shell has no built in ability to do arithmetic calculations. In contrast the C
+      Shell, the Korn Shell, and Bash all have such an ability. However, the Bourne Shell can make
+      use of the external program <command>expr</command> to do such calculations.</para>
 
-    <para>The <command>expr</command> program accepts numeric arguments and the usual operators.
-      It outputs on its standard output file the calculated results. Expr can use parenthesis to
-      group expressions.</para>
+    <para>The <command>expr</command> program accepts numeric arguments and the usual operators. It
+      outputs on its standard output file the calculated results. Expr can use parenthesis to group
+      expressions.</para>
 
     <para>There are two things you must remember when using <command>expr</command>: First, since
-      its taking things as arguments, spaces are significant on its command line. Second, since
-      many of the arthmetic operators are special characters to the shell, you must quote things
+      its taking things as arguments, spaces are significant on its command line. Second, since many
+      of the arthmetic operators are special characters to the shell, you must quote things
       liberally.</para>
 
     <para>For example</para>
@@ -1147,8 +1142,8 @@ $
 $ expr "10 / ( 2 + 3 )"
 </screen>
 
-    <para>It doesn't work because <command>expr</command> needs each operator and operand to be
-      it's own argument. The double quotes makes everything one big argument.</para>
+    <para>It doesn't work because <command>expr</command> needs each operator and operand to be it's
+      own argument. The double quotes makes everything one big argument.</para>
 
     <para>Normally <command>expr</command> is used inside scripts. For example to increment the
       numeric value stored in the shell variable 'COUNT' do this:</para>
@@ -1157,8 +1152,8 @@ $ expr "10 / ( 2 + 3 )"
 $ COUNT=`expr $COUNT + 1`
 </programlisting>
 
-    <para>Notice the use of back quotes to force <command>expr</command>'s standard output back
-      onto the command line where it can be used to redefine the value of COUNT.</para>
+    <para>Notice the use of back quotes to force <command>expr</command>'s standard output back onto
+      the command line where it can be used to redefine the value of COUNT.</para>
 
   </section>
 
@@ -1167,9 +1162,9 @@ $ COUNT=`expr $COUNT + 1`
     <title>Shell Functions</title>
 
     <para>The shell allows you to define functions. A shell function is loaded when the shell sees
-      the definition. However, the text of the function is not executed at the time the function
-      is loaded. Instead, a shell function is called like a script. Parameters can be passed to
-      the function and used in the function under the names $1, $2, etc.</para>
+      the definition. However, the text of the function is not executed at the time the function is
+      loaded. Instead, a shell function is called like a script. Parameters can be passed to the
+      function and used in the function under the names $1, $2, etc.</para>
 
     <para>For example</para>
 
@@ -1244,9 +1239,9 @@ sendall(){
 </programlisting>
 
     <para>If you load these functions in your <filename>.profile</filename> script, they will be
-      available to you whenever you are logged in. Note that although the examples above are
-      simple, there is no limit to the complexity of a shell function. Large functions with many
-      nested control structures are possible and realistic.</para>
+      available to you whenever you are logged in. Note that although the examples above are simple,
+      there is no limit to the complexity of a shell function. Large functions with many nested
+      control structures are possible and realistic.</para>
 
   </section>
 
@@ -1254,8 +1249,8 @@ sendall(){
   <section>
     <title>Examples</title>
 
-    <para>To really understand how the shell works, you need to see it in action. What follows is
-      a simple examples of real shell script. See if you can understand how it works.</para>
+    <para>To really understand how the shell works, you need to see it in action. What follows is a
+      simple examples of real shell script. See if you can understand how it works.</para>
 
     <programlisting>
 #!/bin/sh

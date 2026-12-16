@@ -9,17 +9,15 @@
 <chapter>
   <title>Basic Unix Commands</title>
 
-  <para>This document gives a very brief overview of the basic Unix commands. Please refer to a
-    book or the online documentation for more information. Don't be afraid to experiment with a
-    command to figure out what it does. There is a fair amount of variation from one Unix system
-    to another. Experimentation is usually the best way to understand how your system
-    works.</para>
+  <para>This document gives a very brief overview of the basic Unix commands. Please refer to a book
+    or the online documentation for more information. Don't be afraid to experiment with a command
+    to figure out what it does. There is a fair amount of variation from one Unix system to another.
+    Experimentation is usually the best way to understand how your system works.</para>
 
   <warning>
-    <para>Many Unix commands will do nasty things without asking for confirmation. Thus if you
-      have no idea what a command does, you should read about the command first. This simple
-      practice will save you a lot of grief. Don't trust Unix utilities to ask first. They
-      don't.</para>
+    <para>Many Unix commands will do nasty things without asking for confirmation. Thus if you have
+      no idea what a command does, you should read about the command first. This simple practice
+      will save you a lot of grief. Don't trust Unix utilities to ask first. They don't.</para>
   </warning>
 
   <section>
@@ -36,8 +34,8 @@ $ man cp
 
     <para>at the prompt (the '$' above represents the prompt; your prompt might look different).
       Typically the <command>man</command> command will automatically pipe the output through the
-        <command>more</command> filter for easy reading. If you want to keep a manual page around
-      to read later, try redirecting the output of <command>man</command> to a file.</para>
+        <command>more</command> filter for easy reading. If you want to keep a manual page around to
+      read later, try redirecting the output of <command>man</command> to a file.</para>
 
     <screen>
 $ man cp >cp.man
@@ -63,18 +61,17 @@ $ man cp >cp.man
           <row>
             <entry>Section #2</entry>
 
-            <entry>The system calls (a C library). This section documents the Unix API as seen by
-              a C programmer. Functions like <function>open</function>,
-              <function>chmod</function>, <function>setuid</function>, etc are here.</entry>
+            <entry>The system calls (a C library). This section documents the Unix API as seen by a
+              C programmer. Functions like <function>open</function>, <function>chmod</function>,
+                <function>setuid</function>, etc are here.</entry>
           </row>
 
           <row>
             <entry>Section #3</entry>
 
             <entry>The C library. This section documents all the functions available to a C
-              programmer that are not true system calls. Functions like
-              <function>fopen</function>, <function>strlen</function>,
-                <function>isalpha</function>, etc are here.</entry>
+              programmer that are not true system calls. Functions like <function>fopen</function>,
+                <function>strlen</function>, <function>isalpha</function>, etc are here.</entry>
           </row>
 
           <row>
@@ -105,10 +102,10 @@ $ man cp >cp.man
           <row>
             <entry>Section #8</entry>
 
-            <entry>System management commands and procedures. Section one contains information
-              about management commands that are of interest to the general user (actually called
-              section 1M). This section pertains to commands that either cannot be executed by the
-              general user or that would be useless to the general user.</entry>
+            <entry>System management commands and procedures. Section one contains information about
+              management commands that are of interest to the general user (actually called section
+              1M). This section pertains to commands that either cannot be executed by the general
+              user or that would be useless to the general user.</entry>
           </row>
 
         </tbody>
@@ -124,15 +121,14 @@ $ man fopen
 
     <para>gives you information on the C library <function>fopen</function> function.</para>
 
-    <para>In some cases a name appears in more than one manual section. For example if you
-      do</para>
+    <para>In some cases a name appears in more than one manual section. For example if you do</para>
 
     <screen>
 $ man chmod
 </screen>
 
-    <para>you get information on the <command>chmod</command> utility program from section 1. If
-      you want information on the <function>chmod</function> system call, you must do</para>
+    <para>you get information on the <command>chmod</command> utility program from section 1. If you
+      want information on the <function>chmod</function> system call, you must do</para>
 
     <screen>
 $ man 2 chmod
@@ -150,14 +146,14 @@ $ man 2 chmod
     <title>A Tour of the File System</title>
 
     <para>All Unix systems have certain standard directories. Although the underlying operating
-      system doesn't care about the precise directory structure, many of the standard Unix
-      utilities have specific directory names hard coded into their source code. Here is a list of
-      some of the more interesting directories and what you might find in them.</para>
+      system doesn't care about the precise directory structure, many of the standard Unix utilities
+      have specific directory names hard coded into their source code. Here is a list of some of the
+      more interesting directories and what you might find in them.</para>
 
-    <para>There is an effort in progress to standardize the organization of the Unix file system
-      in order to facilitate the creation of portable scripts and administrative tools. For more
-      information see the Filesystem Hierarchy Standard at <ulink
-        url="http://www.pathname.com/fhs/">http://www.pathname.com/fhs/</ulink>.</para>
+    <para>There is an effort in progress to standardize the organization of the Unix file system in
+      order to facilitate the creation of portable scripts and administrative tools. For more
+      information see the Filesystem Hierarchy Standard at <ulink url="http://www.pathname.com/fhs/"
+        >http://www.pathname.com/fhs/</ulink>.</para>
 
     <variablelist>
       <title>Common Unix Directories</title>
@@ -168,10 +164,10 @@ $ man 2 chmod
         </term>
 
         <listitem>
-          <para>Here are where all the utility programs are stored. The most commonly used
-            programs are put into <filename>/bin</filename>. The less commonly used programs are
-            put into <filename>/usr/bin</filename>. On some systems, <filename>/bin</filename> may
-            be the only directory of the two available when the system is booted into single user
+          <para>Here are where all the utility programs are stored. The most commonly used programs
+            are put into <filename>/bin</filename>. The less commonly used programs are put into
+              <filename>/usr/bin</filename>. On some systems, <filename>/bin</filename> may be the
+            only directory of the two available when the system is booted into single user
             mode.</para>
         </listitem>
 
@@ -187,8 +183,8 @@ $ man 2 chmod
 
         <listitem>
           <para>Many programs write temporary files into <filename>/tmp</filename>. These
-            directories are wide open to all users. Files stored in <filename>/tmp</filename>
-            should not stay there very long.</para>
+            directories are wide open to all users. Files stored in <filename>/tmp</filename> should
+            not stay there very long.</para>
         </listitem>
 
       </varlistentry>
@@ -202,12 +198,11 @@ $ man 2 chmod
         </term>
 
         <listitem>
-          <para>Here is where compiled library files such as the C library are stored. Also
-            certain programs that are not normally executed directly by the user are stored here.
-            For example, the C compiler has two passes. They are stored in
-              <filename>/lib</filename>. The dictionary for the spell program, the macro packages
-            for <command>nroff</command>, and many other things are stored in
-              <filename>/usr/lib</filename>.</para>
+          <para>Here is where compiled library files such as the C library are stored. Also certain
+            programs that are not normally executed directly by the user are stored here. For
+            example, the C compiler has two passes. They are stored in <filename>/lib</filename>.
+            The dictionary for the spell program, the macro packages for <command>nroff</command>,
+            and many other things are stored in <filename>/usr/lib</filename>.</para>
         </listitem>
 
       </varlistentry>
@@ -219,8 +214,8 @@ $ man 2 chmod
 
         <listitem>
           <para>Here is where the online manual is stored. This directory contains subdirectories
-            for each manual section. For example, <filename>/usr/share/man/man1</filename>
-            contains all the manual pages for section 1 in compressed form.</para>
+            for each manual section. For example, <filename>/usr/share/man/man1</filename> contains
+            all the manual pages for section 1 in compressed form.</para>
         </listitem>
 
       </varlistentry>
@@ -231,9 +226,9 @@ $ man 2 chmod
         </term>
 
         <listitem>
-          <para>Here is where the header files used with C programming are stored. This directory
-            is the standard place where the C compile looks when it sees header files included
-            with the &lt;...&gt; notation. Notice that there are several subdirectories under
+          <para>Here is where the header files used with C programming are stored. This directory is
+            the standard place where the C compile looks when it sees header files included with the
+            &lt;...&gt; notation. Notice that there are several subdirectories under
               <filename>/usr/include</filename> as well.</para>
         </listitem>
 
@@ -246,10 +241,10 @@ $ man 2 chmod
 
         <listitem>
           <para>This directory contains locally produced items. For example,
-              <filename>/usr/local/bin</filename> contains programs that are not part of the
-            normal Unix distribution, but that are of interest to all users at a particular site.
-            Also under <filename>/usr/local</filename> are directories for local administrative
-            commands, local manual pages, and so forth.</para>
+              <filename>/usr/local/bin</filename> contains programs that are not part of the normal
+            Unix distribution, but that are of interest to all users at a particular site. Also
+            under <filename>/usr/local</filename> are directories for local administrative commands,
+            local manual pages, and so forth.</para>
         </listitem>
 
       </varlistentry>
@@ -260,9 +255,9 @@ $ man 2 chmod
         </term>
 
         <listitem>
-          <para>The <filename>/var</filename> directory is where "variable" files are stored.
-            These files tend to be highly volitale and may change from minute to minute. Incoming
-            mail, log files, and other such things are often stored here.</para>
+          <para>The <filename>/var</filename> directory is where "variable" files are stored. These
+            files tend to be highly volitale and may change from minute to minute. Incoming mail,
+            log files, and other such things are often stored here.</para>
         </listitem>
 
       </varlistentry>
@@ -273,10 +268,10 @@ $ man 2 chmod
         </term>
 
         <listitem>
-          <para>On many systems this is where various administrative files are stored. For
-            example, account files, the shutdown log file, and the file that records information
-            about telnet connections are stored here. On most Linux systems,
-              <filename>/var/log</filename> contains all the log files.</para>
+          <para>On many systems this is where various administrative files are stored. For example,
+            account files, the shutdown log file, and the file that records information about telnet
+            connections are stored here. On most Linux systems, <filename>/var/log</filename>
+            contains all the log files.</para>
         </listitem>
 
       </varlistentry>
@@ -288,8 +283,8 @@ $ man 2 chmod
 
         <listitem>
           <para>This directory is used for spooling operations of various types. The print daemon,
-              <command>uucp</command>, <command>cron</command>, mail and various other Unix
-            programs that do things automatically use this directory for temporary files and work
+              <command>uucp</command>, <command>cron</command>, mail and various other Unix programs
+            that do things automatically use this directory for temporary files and work
             files.</para>
         </listitem>
 
@@ -319,8 +314,8 @@ $ man 2 chmod
         </term>
 
         <listitem>
-          <para>This directory contains files and programs of interest to the system
-            administrator. Many system configuration files are in /etc.</para>
+          <para>This directory contains files and programs of interest to the system administrator.
+            Many system configuration files are in /etc.</para>
         </listitem>
 
       </varlistentry>
@@ -331,8 +326,8 @@ $ man 2 chmod
         </term>
 
         <listitem>
-          <para>This directory contains the special device files. Unix treats all I/O devices as
-            if they were files. By tradition, all such files appear in
+          <para>This directory contains the special device files. Unix treats all I/O devices as if
+            they were files. By tradition, all such files appear in
             <filename>/dev</filename>.</para>
         </listitem>
 
@@ -385,9 +380,9 @@ $ rm cfile.txt
 
         <listitem>
           <para>This program produces directory listings. If you provide no arguments, it assumes
-            you want to see everything in the working directory. If you give it a filename
-            argument, it produces information on just that file. If you give it a directory name
-            argument, it produces information on all the files in that directory.</para>
+            you want to see everything in the working directory. If you give it a filename argument,
+            it produces information on just that file. If you give it a directory name argument, it
+            produces information on all the files in that directory.</para>
 
           <para>For example:</para>
 
@@ -408,9 +403,9 @@ $ ls *.c
 
         <listitem>
           <para>This program copies files. If the last argument is the name of a directory,
-              <command>cp</command> will copy all the specified files into the specified
-            directory. If the last argument is the name of a file, the first (and only other)
-            argument is the name of the source file.</para>
+              <command>cp</command> will copy all the specified files into the specified directory.
+            If the last argument is the name of a file, the first (and only other) argument is the
+            name of the source file.</para>
 
           <para>For example:</para>
 
@@ -428,13 +423,12 @@ $ cp afile.txt bfile.txt subdir
         </term>
 
         <listitem>
-          <para>This program moves files. Rather than copying the file and then deleting the
-            source, this program just updates the directories. The file itself is not touched.
-            This is a much better way to move a file.</para>
+          <para>This program moves files. Rather than copying the file and then deleting the source,
+            this program just updates the directories. The file itself is not touched. This is a
+            much better way to move a file.</para>
 
-          <para>Its command syntax is similar to that of <command>cp</command>. If the last
-            argument is not the name of a directory, mv assumes you are trying to rename the
-            file.</para>
+          <para>Its command syntax is similar to that of <command>cp</command>. If the last argument
+            is not the name of a directory, mv assumes you are trying to rename the file.</para>
 
           <para>For example:</para>
 
@@ -452,13 +446,13 @@ $ mv afile.txt subdir         # Moves afile.txt
         </term>
 
         <listitem>
-          <para>This program links a file into a directory. Unix allows a file to appear in
-            several subdirectories at once. You can use ln to create such additional directory
-            entries for a file.</para>
+          <para>This program links a file into a directory. Unix allows a file to appear in several
+            subdirectories at once. You can use ln to create such additional directory entries for a
+            file.</para>
 
-          <para>Its command syntax is similar to that of <command>mv</command>. If the last
-            argument is not the name of a directory, ln assumes you are linking the file into a
-            new name.</para>
+          <para>Its command syntax is similar to that of <command>mv</command>. If the last argument
+            is not the name of a directory, ln assumes you are linking the file into a new
+            name.</para>
 
           <para>For example:</para>
 
@@ -518,8 +512,8 @@ $ cat >afile.txt              # Create afile.txt
         <listitem>
           <para>This program also allows you to look at the contents of a file. However, unlike
               <command>cat</command>, it will page the display instead of just scrolling it as
-            quickly as possible. The <command>more</command> command is a much better program to
-            use when you want to see something.</para>
+            quickly as possible. The <command>more</command> command is a much better program to use
+            when you want to see something.</para>
 
           <para>The <command>more</command> is often used at the far end of a pipe to make looking
             at the output of the previous commands easier.</para>
@@ -531,14 +525,13 @@ $ more afile.txt              # Look at afile.txt
 $ ls -l | more                # Look at ls -l's output.
 </screen>
 
-          <para>The <command>more</command> has many interesting features. Type the 'h' key when
-            it is paused to see its help screen.</para>
+          <para>The <command>more</command> has many interesting features. Type the 'h' key when it
+            is paused to see its help screen.</para>
 
           <para>Most modern systems (and all Linux systems) have a related program named
-              <command>less</command> (think: "less is more"). The <command>less</command> is a
-            more powerful version of <command>more</command> with many additional features. Some
-            people use <command>less</command> exclusively and never use
-            <command>more</command>.</para>
+              <command>less</command> (think: "less is more"). The <command>less</command> is a more
+            powerful version of <command>more</command> with many additional features. Some people
+            use <command>less</command> exclusively and never use <command>more</command>.</para>
         </listitem>
 
       </varlistentry>
@@ -558,9 +551,8 @@ $ ls -l | more                # Look at ls -l's output.
 
         <listitem>
           <para>This is really a built in shell command and not a utility program. It changes the
-            working directory of the shell (and all processes spawned by the shell) to the
-            directory you specify on the command line. It works exactly like the MS-DOS
-            command.</para>
+            working directory of the shell (and all processes spawned by the shell) to the directory
+            you specify on the command line. It works exactly like the MS-DOS command.</para>
         </listitem>
 
       </varlistentry>
@@ -606,19 +598,19 @@ $ ls -l | more                # Look at ls -l's output.
         </term>
 
         <listitem>
-          <para>This program lets you adjusts the permissions on a file or directory. The first
-            way you can use this program is to specify the entire mode of the file(s) you want to
+          <para>This program lets you adjusts the permissions on a file or directory. The first way
+            you can use this program is to specify the entire mode of the file(s) you want to
             change. For example:</para>
 
           <screen>
 $ chmod 640 afile.txt bfile.txt cfile.txt
 </screen>
 
-          <para>This changes the named files to rw-r------ permissions. The permissions they had
-            are not important.</para>
+          <para>This changes the named files to rw-r------ permissions. The permissions they had are
+            not important.</para>
 
-          <para>The second way you can use this program is to specify the changes you want to
-            make. For example</para>
+          <para>The second way you can use this program is to specify the changes you want to make.
+            For example</para>
 
           <screen>
 $ chmod u+x afile.txt    # Give user (owner) (x) permission
@@ -669,10 +661,10 @@ $ chown newowner afile.txt bfile.txt ...
         </term>
 
         <listitem>
-          <para>This is actually a built-in shell command and not a utility program. (You will
-            find information about it in the sh entry of the manual; not the umask entry) You use
-            umask to define the permission bits that are OFF BY DEFAULT whenever a new file is
-            created. For example</para>
+          <para>This is actually a built-in shell command and not a utility program. (You will find
+            information about it in the sh entry of the manual; not the umask entry) You use umask
+            to define the permission bits that are OFF BY DEFAULT whenever a new file is created.
+            For example</para>
 
           <screen>
 $ umask 022    # rwxr-xr-x will be the default permissions.
@@ -693,9 +685,9 @@ $ umask 077    # rwx------ are the defaults.
     <title>Communicating with Users</title>
 
     <para>In any multi-user system there are ways to communicate with other users. There are two
-      category of communications programs. Some programs let you communicate in real time with
-      other users that are currently logged in (chat). Other programs let you send messages to
-      users that are not currently logged in that they can read later (mail).</para>
+      category of communications programs. Some programs let you communicate in real time with other
+      users that are currently logged in (chat). Other programs let you send messages to users that
+      are not currently logged in that they can read later (mail).</para>
 
     <variablelist>
 
@@ -705,8 +697,8 @@ $ umask 077    # rwx------ are the defaults.
         </term>
 
         <listitem>
-          <para>This is a primitive Unix chat utility. If you'd like to chat with another user
-            type a command such as</para>
+          <para>This is a primitive Unix chat utility. If you'd like to chat with another user type
+            a command such as</para>
 
           <screen>
 $ write logname
@@ -753,13 +745,13 @@ $ write logname
         </term>
 
         <listitem>
-          <para>These programs are all mail programs. They all read and send the same mail files
-            so it doesn't matter which you use. Mail is the simplest. The <command>pine</command>
-            and <command>elm</command> programs are the most sophisticated. The program named
+          <para>These programs are all mail programs. They all read and send the same mail files so
+            it doesn't matter which you use. Mail is the simplest. The <command>pine</command> and
+              <command>elm</command> programs are the most sophisticated. The program named
               <command>mail</command> is available on every Unix system in the universe.</para>
 
-          <para>Discussion about these programs is beyond the scope of this document. I refer you
-            to the online documentation for more information.</para>
+          <para>Discussion about these programs is beyond the scope of this document. I refer you to
+            the online documentation for more information.</para>
         </listitem>
 
       </varlistentry>
@@ -804,11 +796,11 @@ $ write logname
         </term>
 
         <listitem>
-          <para>One of the standard Unix text editors. <command>Vi</command> was designed to work
-            on any kind of terminal. When <command>vi</command> is in command mode, every letter
-            you type is a command. The "i" command put <command>vi</command> into insert mode. You
-            must be in insert mode to actually enter text into the file. To escape insert mode,
-            you type the ESC key.</para>
+          <para>One of the standard Unix text editors. <command>Vi</command> was designed to work on
+            any kind of terminal. When <command>vi</command> is in command mode, every letter you
+            type is a command. The "i" command put <command>vi</command> into insert mode. You must
+            be in insert mode to actually enter text into the file. To escape insert mode, you type
+            the ESC key.</para>
 
           <para>If you are entering text and you want to move the cursor to a new location in the
             file, you must first leave insert mode (ESC) and then type the appropriate command
@@ -827,9 +819,9 @@ $ write logname
         <listitem>
           <para><command>Emacs</command> is a common text editor (but not standard). It's a little
             easier to use than <command>vi</command>. Instead of having two modes of operation,
-            emacs uses control characters for the commands. There are many different combinations
-            of control characters to be remembered. However, you don't have to worry about
-            changing modes all the time.</para>
+            emacs uses control characters for the commands. There are many different combinations of
+            control characters to be remembered. However, you don't have to worry about changing
+            modes all the time.</para>
         </listitem>
 
       </varlistentry>
