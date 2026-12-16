@@ -1,12 +1,9 @@
 <?xml version="1.0"?>
-<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
-  "http://www.docbook.org/xml/4.5/docbookx.dtd">
+<?xml-model href="https://cdn.docbook.org/schema/5.1/rng/docbookxi.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://cdn.docbook.org/schema/5.1/sch/docbook.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 
-<!-- FILE        : shell.xml
-     LAST REVISED: 2020-12-24
-     AUTHOR      : (C) Copyright 2020 by Peter Chapin -->
-
-<chapter>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xi="http://www.w3.org/2001/XInclude"
+  xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:lang="en" xml:id="shell">
   <title>The Bourne Shell</title>
 
   <para>This section describes the basics of using the command processor called the Bourne Shell

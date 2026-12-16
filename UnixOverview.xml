@@ -1,33 +1,16 @@
 <?xml version="1.0"?>
-<!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
-   "http://www.docbook.org/xml/4.5/docbookx.dtd" [
-   
-<!ELEMENT xi:include (xi:fallback?) >
-<!ATTLIST xi:include
-    xmlns:xi   CDATA      #FIXED     "http://www.w3.org/2001/XInclude"
-    href       CDATA      #REQUIRED
-    parse      (xml|text) "xml"
-    encoding   CDATA      #IMPLIED >
-<!ELEMENT xi:fallback ANY>
-<!ATTLIST xi:fallback
-    xmlsn:xi   CDATA      #FIXED     "http://www.w3.org/2001/XInclude" >
-<!ENTITY % local.chapter.class "| xi:include">
-<!ENTITY % local.section.class "| xi:include">
-]>
+<?xml-model href="https://cdn.docbook.org/schema/5.1/rng/docbookxi.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://cdn.docbook.org/schema/5.1/sch/docbook.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 
-<!-- FILE        : Unix-Overview.xml
-     LAST REVISED: 2026-12-16
-     AUTHOR      : (C) Copyright 2026 by Peter Chapin
-
-This article contains an overview of the Unix operating system from a user's perspective. This
-book is intended to support beginning students of Unix at Vermont State University. -->
-
-<book>
-  <bookinfo>
+<book xmlns="http://docbook.org/ns/docbook" xmlns:xi="http://www.w3.org/2001/XInclude"
+  xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:lang="en">
+  <info>
     <title>Unix Overview</title>
     <author>
-      <firstname>Peter</firstname>
-      <surname>Chapin</surname>
+      <personname>
+        <firstname>Peter</firstname>
+        <surname>Chapin</surname>
+      </personname>
       <affiliation>
         <orgname>Vermont State University</orgname>
         <orgdiv>Computer Information Systems Department</orgdiv>
@@ -38,11 +21,15 @@ book is intended to support beginning students of Unix at Vermont State Universi
       <holder>Peter Chapin</holder>
     </copyright>
     <legalnotice>
-      <para>Except where otherwise noted, this work is licensed under the <ulink
-          url="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
-          Attribution-ShareAlike 4.0 International License</ulink>.</para>
+      <para>Except where otherwise noted, this work is licensed under the <link
+          xlink:href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+          Attribution-ShareAlike 4.0 International License</link>.</para>
     </legalnotice>
-  </bookinfo>
+    <abstract>
+      <para>This book contains an overview of the Unix operating system from a user's perspective.
+        It is intended to support beginning students of Unix at Vermont State University.</para>
+    </abstract>
+  </info>
 
   <xi:include href="basics.xml"/>
   <xi:include href="commands.xml"/>

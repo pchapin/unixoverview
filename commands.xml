@@ -1,12 +1,9 @@
 <?xml version="1.0"?>
-<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
-  "http://www.docbook.org/xml/4.5/docbookx.dtd">
+<?xml-model href="https://cdn.docbook.org/schema/5.1/rng/docbookxi.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://cdn.docbook.org/schema/5.1/sch/docbook.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 
-<!-- FILE        : commands.xml
-     LAST REVISED: 2023-08-03
-     AUTHOR      : (C) Copyright 2023 by Peter Chapin -->
-
-<chapter>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xi="http://www.w3.org/2001/XInclude"
+  xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:lang="en" xml:id="commands">
   <title>Basic Unix Commands</title>
 
   <para>This document gives a very brief overview of the basic Unix commands. Please refer to a book
@@ -152,8 +149,8 @@ $ man 2 chmod
 
     <para>There is an effort in progress to standardize the organization of the Unix file system in
       order to facilitate the creation of portable scripts and administrative tools. For more
-      information see the Filesystem Hierarchy Standard at <ulink url="http://www.pathname.com/fhs/"
-        >http://www.pathname.com/fhs/</ulink>.</para>
+      information see the Filesystem Hierarchy Standard at <link
+        xlink:href="https://refspecs.linuxfoundation.org/fhs.shtml"/>.</para>
 
     <variablelist>
       <title>Common Unix Directories</title>

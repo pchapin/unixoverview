@@ -1,12 +1,9 @@
 <?xml version="1.0"?>
-<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.5//EN"
-  "http://www.docbook.org/xml/4.5/docbookx.dtd">
+<?xml-model href="https://cdn.docbook.org/schema/5.1/rng/docbookxi.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://cdn.docbook.org/schema/5.1/sch/docbook.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 
-<!-- FILE        : basics.xml
-     LAST REVISED: 2023-08-03
-     AUTHOR      : (C) Copyright 2023 by Peter Chapin -->
-
-<chapter>
+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xi="http://www.w3.org/2001/XInclude"
+  xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:lang="en" xml:id="basics">
   <title>Basic Unix Concepts</title>
 
   <section>
