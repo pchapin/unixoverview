@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
-<?xml-model href="https://cdn.docbook.org/schema/5.1/rng/docbookxi.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
-<?xml-model href="https://cdn.docbook.org/schema/5.1/sch/docbook.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<?xml-model href="https://cdn.docbook.org/schema/5.2.1/rng/docbookxi.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://cdn.docbook.org/schema/5.2.1/sch/docbookxi.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
 
 <chapter xmlns="http://docbook.org/ns/docbook" xmlns:xi="http://www.w3.org/2001/XInclude"
-  xmlns:xlink="http://www.w3.org/1999/xlink" version="5.1" xml:lang="en" xml:id="commands">
+  xmlns:xlink="http://www.w3.org/1999/xlink" version="5.2.1" xml:lang="en" xml:id="commands">
   <title>Basic Unix Commands</title>
 
   <para>This document gives a very brief overview of the basic Unix commands. Please refer to a book
