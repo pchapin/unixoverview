@@ -11,7 +11,7 @@ shell, not on any particular graphical interface. Although the capabilities of d
 vary, most of the information in this document applies equally well to commonly used shells such as
 `bash`, `zsh`, `ksh`, and other POSIX-like shells.
 
-The document is written using DocBook 5.1. To convert it into a more user-friendly format some
+The document is written using DocBook 5.2.1. To convert it into a more user-friendly format some
 appropriate tool chain is needed. I use the commercial [\<oXygen/\>](https://www.oxygenxml.com/) XML
 editor.
 

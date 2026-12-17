@@ -19,10 +19,8 @@
     </meta>
     <projectTree name="UnixOverview.xpr">
         <folder masterFiles="true" name="Master Files">
-            <file name="UnixOverview.xml"/>
+            <file name="src/UnixOverview.xml"/>
         </folder>
-        <file name="basics.xml"/>
-        <file name="commands.xml"/>
-        <file name="shell.xml"/>
+        <folder path="src/"/>
     </projectTree>
 </project>

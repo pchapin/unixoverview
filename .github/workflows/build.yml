@@ -1,0 +1,49 @@
+name: Build tutorial
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install DocBook tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xsltproc docbook-xsl-ns
+
+      - name: Build chunked HTML
+        run: |
+          mkdir -p build/html
+          xsltproc --nonet --xinclude \
+            --stringparam base.dir build/html/ \
+            --stringparam html.ext .html \
+            --stringparam use.id.as.filename 1 \
+            http://docbook.sourceforge.net/release/xsl-ns/current/xhtml5/chunk.xsl \
+            src/UnixOverview.xml
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/html
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
