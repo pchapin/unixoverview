@@ -32,15 +32,15 @@
       command-line-oriented. They do not use graphics or full-screen menus. Furthermore, they
       typically do not understand "function keys" or other extended keys since such keys are not
       available on all terminals. In addition, most of the standard Unix utility programs are not
-      very wordy. In part, this is the Unix tradition, but in an environment where slow serial
-      connections are being used, it also helps make the system feel more responsive.</para>
+      very wordy. In part, this is the Unix tradition, but in an environment where people use slow
+      serial connections, it also helps make the system feel more responsive.</para>
 
-    <para>The rather drab user interface presented by the standard Unix utilities is often seen as a
-      negative aspect of using Unix. On the positive side, however, the utilities can be very quick
-      to use once you know them, and they will work from almost any kind of terminal. In fact, some
-      special "escape sequences" have been standardized to allow programs to do rudimentary graphics
-      on a wide variety of terminal devices. Such programs work as well for dial-in users as for
-      direct users.</para>
+    <para>People often see the rather drab user interface that the standard Unix utilities present
+      as a negative aspect of using Unix. On the positive side, however, the utilities can be very
+      quick to use once you know them, and they will work from almost any kind of terminal. In fact,
+      some special "escape sequences" have been standardized to allow programs to do rudimentary
+      graphics on a wide variety of terminal devices. Such programs work as well for dial-in users
+      as for direct users.</para>
 
     <para>More complex terminal-based applications typically consult a database of terminal
       characteristics stored on the system so that they can take maximum advantage of whatever
@@ -48,17 +48,18 @@
       example, and some applications will be able to use them if they are available.</para>
 
     <para>It is important to understand the difference between a Unix system supporting multiple
-      terminal sessions and a local area networked file server. When a file server is used, the
-      workstations are fully functional computers. The central machine merely serves as a glorified
-      disk. All the programs one runs actually execute on the workstations. In contrast, with a Unix
-      system supporting terminal sessions, the terminals are dumb. They do not run any of the
-      programs. All the programs are run on the one central machine. Only the screen output and the
-      keyboard input are exchanged with the terminals.</para>
+      terminal sessions and a local area networked file server. When a network uses a file server,
+      the workstations are fully functional computers. The central machine merely serves as a
+      glorified disk. All the programs one runs actually execute on the workstations. In contrast,
+      with a Unix system supporting terminal sessions, the terminals are dumb. They do not run any
+      of the programs. The one central machine runs all the programs. It exchanges only the screen
+      output and the keyboard input with the terminals.</para>
 
-    <para>To make matters more confusing, Unix systems can also be run as file servers in addition
-      to their traditional role of supporting terminals. A common file serving protocol used in the
-      Unix world is called the Network File System (NFS). However, Unix software exists that also
-      allows a Unix machine to appear as a Windows server in a network of Windows clients.</para>
+    <para>To make matters more confusing, people can also run Unix systems as file servers in
+      addition to their traditional role of supporting terminals. The Unix world commonly uses a
+      file serving protocol called the Network File System (NFS). However, Unix software exists that
+      also allows a Unix machine to appear as a Windows server in a network of Windows
+      clients.</para>
 
     <para>Many people today use personal computers as if they were terminals. Thus, most people who
       connect to a serial host like a Unix system do so by running a terminal emulator program on
@@ -75,8 +76,8 @@
       such a system is done via a dumb terminal. The advantage of using a display device that's
       directly connected to the machine is that it offers very high-speed display capability. In
       general, however, only one person can use it. Nevertheless, when high-speed displays exist,
-      real graphics become possible. In contrast, graphics cannot normally be done with slow serial
-      connections. There's just too much information to transfer to the display.</para>
+      real graphics become possible. In contrast, slow serial connections cannot normally support
+      graphics. There's just too much information to transfer to the display.</para>
 
     <para>Some time ago, MIT devised a standard way of sending graphics information to specialized
       "smart" terminals. Instead of sending data about every bit to draw, programs send graphics
@@ -86,8 +87,8 @@
       MIT system is called the "X Window System." It has become a standard in the Unix
       environment.</para>
 
-    <para>If you have an X terminal, your terminal can understand the graphics information sent to
-      it via "X client programs" running on the host. The X terminal correctly handles the output
+    <para>If you have an X terminal, your terminal can understand the graphics information that "X
+      client programs" running on the host send to it. The X terminal correctly handles the output
       from many client programs at once. Thus, you can run multiple client programs on your host and
       display their output simultaneously on your X terminal. In fact, if your X terminal is on a
       network, you can run client programs on several hosts at once and display the output of all of
@@ -98,7 +99,7 @@
 
     <para>Just as personal computers can run serial terminal emulators, you also can buy X server
       software for personal computers. X servers are available for Windows, MacOS, and OS/2. Some
-      are commercial products, but free X servers can also be downloaded.</para>
+      are commercial products, but you can also download free X servers.</para>
 
   </section>
 
@@ -129,10 +130,10 @@
     <para>It is important to understand that multiple shell programs (or command processors) exist
       and are in wide usage. On Linux systems, the "Bourne Again Shell" (bash) is commonly the
       default. It is largely upwardly compatible with the traditional Bourne Shell. However, the "C
-      Shell" (csh) and "Korn Shell" (ksh) have significant user communities. The commands accepted
-      by these shells are mostly the same since most commands are actually separate programs that
-      are executed by the shell. However, many details, such as the location(s) of the login
-      scripts, vary from shell to shell.</para>
+      Shell" (csh) and "Korn Shell" (ksh) have significant user communities. These shells accept
+      mostly the same commands since most commands are actually separate programs that the shell
+      executes. However, many details, such as the location(s) of the login scripts, vary from shell
+      to shell.</para>
 
     <para>When you are done using the system, you must log out. Type <command>exit</command> at the
       shell prompt to terminate your shell program. In general, if you forget to log out, the next
@@ -154,11 +155,10 @@
     <title>Special Characters</title>
 
     <para>When you use a Unix system, there are several control characters that you should know
-      about. Precisely which characters are used is a characteristic of your terminal. You can
-      change these mappings using the stty program. Type <command>stty</command> at the prompt with
-      no arguments to view your current mappings. In the table below, the '^' character means you
-      need to press and hold the control key (often labeled as "ctrl") while pressing the following
-      letter.</para>
+      about. The precise characters you use depend on your terminal. You can change these mappings
+      using the stty program. Type <command>stty</command> at the prompt with no arguments to view
+      your current mappings. In the table below, the '^' character means you need to press and hold
+      the control key (often labeled as "ctrl") while pressing the following letter.</para>
 
     <table frame="all">
       <title>Special Control Characters</title>
@@ -168,10 +168,9 @@
           <row>
             <entry>^D</entry>
 
-            <entry>This character is used to signal the end-of-file condition (EOF). Many Unix
-              programs read their standard input (the keyboard) until they encounter an EOF. Type ^D
-              to send an EOF to the program. If a program appears stuck, try typing ^D at
-              it.</entry>
+            <entry>Use this character to signal the end-of-file condition (EOF). Many Unix programs
+              read their standard input (the keyboard) until they encounter an EOF. Type ^D to send
+              an EOF to the program. If a program appears stuck, try typing ^D at it.</entry>
 
           </row>
 
@@ -201,8 +200,8 @@
           <row>
             <entry>^U</entry>
 
-            <entry>This character causes the current line to be erased. It is sometimes called the
-              kill character.</entry>
+            <entry>This character erases the current line. People sometimes call it the kill
+              character.</entry>
 
           </row>
 
@@ -210,15 +209,15 @@
       </tgroup>
     </table>
 
-    <para>If you are using the Korn Shell and if your EDITOR environment variable is set to "emacs",
-      the shell will accept emacs commands for editing the command line. In particular, ^F and ^B
-      will move the cursor on the current command. ^P and ^N will let you step through your command
-      history. Depending on the terminal you are using, you may be able to use the arrow keys for
-      these functions as well.</para>
+    <para>If you are using the Korn Shell and if you have set your EDITOR environment variable to
+      "emacs", the shell will accept emacs commands for editing the command line. In particular, ^F
+      and ^B will move the cursor on the current command. ^P and ^N will let you step through your
+      command history. Depending on the terminal you are using, you may be able to use the arrow
+      keys for these functions as well.</para>
 
     <para>One issue that causes a lot of confusion relates to the DEL and BACKSPACE characters.
-      People normally want the character to the left of the cursor to be deleted when they press the
-      backspace key on their keyboard. However, some systems will execute a destructive delete only
+      People normally want the backspace key on their keyboard to delete the character to the left
+      of the cursor when they press it. However, some systems will execute a destructive delete only
       when they receive a DEL character (ASCII 127). This means that you may need to configure your
       terminal or terminal emulation software so that it sends a DEL character when you press the
       backspace key and not the backspace character (ASCII 8). As an alternative, it may be possible
@@ -242,9 +241,9 @@ $ stty erase '^h'
   <section>
     <title>The File System</title>
 
-    <para>As with Windows, the Unix file system is arranged as a hierarchy of files and directories.
-      Unix uses a forward slash (/) character instead of Windows's back slash (\) character as a
-      delimiter between the components of a path. Compare:</para>
+    <para>As with Windows, the Unix file system uses a hierarchy of files and directories. Unix uses
+      a forward slash (/) character instead of Windows's back slash (\) character as a delimiter
+      between the components of a path. Compare:</para>
 
     <literallayout class="monospaced">
 Windows: \SUBDIR\SUBDIR\FILE.TXT
@@ -259,20 +258,20 @@ Unix   : /subdir/subdir/file.txt
       system. As another example, manual files on a CD ROM might appear under a directory such as
         <filename>/archives/lib/manuals</filename>.</para>
 
-    <para>This is usually much easier for users to understand. Instead of having to remember both in
-      which directory and on which disk a file is located, the user must just remember the directory
-      name. Also, as the system grows, files can be moved to new disks without changing the logical
-      arrangement of the files. In fact, the entire file system can be arranged on the disks
-      differently without the users even knowing what has happened.</para>
+    <para>This is usually much easier for users to understand. Instead of having to remember both
+      which directory and which disk contain a file, the user must just remember the directory name.
+      Also, as the system grows, administrators can move files to new disks without changing the
+      logical arrangement of the files. In fact, administrators can rearrange the entire file system
+      on the disks without the users even knowing what has happened.</para>
 
     <para>Unix file names are case-sensitive. That is, the names <filename>xyz</filename>,
         <filename>XYZ</filename>, and <filename>Xyz</filename> all refer to different files. By
-      tradition, most file names are in lowercase. The maximum number of characters allowed in a
-      file name varies from system to system. However, it is typically 252 or more. Technically, all
-      characters are legal in a file name except for the slash character and the null character. A
-      file could be named <filename>\&lt;*&gt;!</filename>. File names can even contain spaces and
-      control characters. In practice, dealing with unusual file names is a hassle; you should avoid
-      it.</para>
+      tradition, most file names are in lowercase. The maximum number of characters a system allows
+      in a file name varies from system to system. However, it is typically 252 or more.
+      Technically, all characters are legal in a file name except for the slash character and the
+      null character. You could name a file <filename>\&lt;*&gt;!</filename>. File names can even
+      contain spaces and control characters. In practice, dealing with unusual file names is a
+      hassle; you should avoid it.</para>
 
     <para>Unix does not assign any special significance to file extensions. In contrast, Windows
       requires, for example, that all executable files have a <filename>.exe</filename> or a
@@ -285,11 +284,11 @@ Unix   : /subdir/subdir/file.txt
       are said to be "hidden" files. They are not really hidden. You can manipulate them exactly
       like other files. However, to see them in a directory listing, you must invoke
         <command>ls</command> with the <command>-a</command> option. Also, most programs that scan
-      over directories skip the "dot files" unless told otherwise. Hidden dot files are useful for
-      configuration files and other files that have to be around but that you don't want cluttering
-      up your directory listing.</para>
+      over directories skip the "dot files" unless you tell them otherwise. Hidden dot files are
+      useful for configuration files and other files that have to be around but that you don't want
+      cluttering up your directory listing.</para>
 
-    <para>In general, file names are specified by giving a path from the root directory to the file
+    <para>In general, you specify file names by giving a path from the root directory to the file
       itself. For example:</para>
 
     <literallayout class="monospaced">
@@ -332,16 +331,16 @@ $ cp ../*.txt .
 
     <para>In general, you use an absolute pathname whenever you aren't sure what the working
       directory is. For example, absolute pathnames are common in shell scripts since the author of
-      the script can never be sure from which directory the script will be launched. You use
+      the script can never be sure from which directory someone will launch the script. You use
       relative pathnames more often interactively since they are usually less typing.</para>
 
     <para>As with Windows, there is no obvious way to determine if a name is the name of a
       subdirectory or the name of a file. For example, faced with a name such as
         <filename>/abc/def/ghi</filename>, you can't tell by looking at it if
         <filename>ghi</filename> is a file or a directory. Some commands operate differently
-      depending on whether or not they've been given the name of a file or of a directory. These
-      commands must refer to the disk to determine this information. They cannot tell by looking at
-      the name itself.</para>
+      depending on whether you give them the name of a file or of a directory. These commands must
+      refer to the disk to determine this information. They cannot tell by looking at the name
+      itself.</para>
 
   </section>
 
@@ -349,11 +348,11 @@ $ cp ../*.txt .
     <title>Process Tree</title>
 
     <para>There is a difference between a program and a process. A program is a static
-      entity&#x2014;the machine instructions that are to be executed. A process is a dynamic entity.
-      A process includes not only the instructions of the program but also its data and stack, its
-      open files, its file locks, its semaphores, etc. Thus, a process is what a program becomes
-      once it is in the machine and executing. A process is not just a program. It is also all the
-      resources allocated to the running program by the operating system.</para>
+      entity&#x2014;the machine instructions that the system will execute. A process is a dynamic
+      entity. A process includes not only the instructions of the program but also its data and
+      stack, its open files, its file locks, its semaphores, etc. Thus, a process is what a program
+      becomes once it is in the machine and executing. A process is not just a program. It is also
+      all the resources the operating system allocates to the running program.</para>
 
     <para>The naive user believes that they start processes. In fact, only processes start other
       processes. When the user types a command such as</para>
@@ -376,22 +375,21 @@ $ emacs afile.txt
 
     <para>What of the user's shell? In fact, it is a child of a special process called
         <command>init</command>. The <command>init</command> process is the first process that runs
-      on a Unix machine. It is started by the kernel when the system is booted. It is the only
-      process ever started by the kernel. Init reads certain files to configure itself and then it
-      spawns a shell to execute some scripts that are typically stored in the
-        <filename>/etc</filename> directory. These scripts perform the bulk of the system startup
-      activities.</para>
+      on a Unix machine. The kernel starts it when the system boots. It is the only process the
+      kernel ever starts. Init reads certain files to configure itself and then it spawns a shell to
+      execute some scripts that typically reside in the <filename>/etc</filename> directory. These
+      scripts perform the bulk of the system startup activities.</para>
 
-    <para>Once the startup scripts have been processed, <command>init</command> spawns a
-        <command>getty</command> process for every serial terminal on the system. Information about
-      all these terminals is stored in a text file. The <command>getty</command> process displays
-      "login:" on the terminal and waits for a user to come along.</para>
+    <para>Once the shell has processed the startup scripts, <command>init</command> spawns a
+        <command>getty</command> process for every serial terminal on the system. A text file stores
+      information about all these terminals. The <command>getty</command> process displays "login:"
+      on the terminal and waits for a user to come along.</para>
 
     <para>When a user responds to the login prompt, <command>getty</command> overlays itself with
       the <command>login</command> program. The <command>login</command> program (officially still a
       child of <command>init</command>) then prompts for the password and verifies that it is
-      correct. The <command>login</command> program then overlays itself with the shell program
-      specified in the user's <filename>/etc/passwd</filename> entry.</para>
+      correct. The <command>login</command> program then overlays itself with the shell program that
+      the user's <filename>/etc/passwd</filename> entry specifies.</para>
 
     <para>The startup scripts typically also start <command>inetd</command>, the Internet daemon
       program. This program listens to the network waiting for various types of requests. If a
@@ -402,10 +400,10 @@ $ emacs afile.txt
       spawning <command>ftpd</command>, <command>fingerd</command>, and other daemon programs as
       necessary depending on the type of requests that arrive from the network.</para>
 
-    <para>When the user exits their shell, <command>init</command> is awakened (it sleeps once all
-      the <command>getty</command> processes have been started). Seeing that one of its children has
-      died, <command>init</command> spawns a new <command>getty</command> and goes back to
-      sleep.</para>
+    <para>When the user exits their shell, the system awakens <command>init</command> (it sleeps
+      once it has started all the <command>getty</command> processes). Seeing that one of its
+      children has died, <command>init</command> spawns a new <command>getty</command> and goes back
+      to sleep.</para>
 
   </section>
 
@@ -420,13 +418,13 @@ $ emacs afile.txt
 username:e-password:UID:GID:info:directory:program
 </literallayout>
 
-    <para>The username is the user's login name. The e-password is the user's password encrypted
-      (actually, the password is "hashed," not encrypted, but this difference does not concern us
-      here). The UID is the user's ID number. The GID is the ID number of the user's primary group.
-      Info is any arbitrary information about the user that the system administrator wants to
-      record. Typically, the user's full name and office phone extension go here. Directory is the
-      user's home directory&#x2014;the working directory the user will have when they first log in.
-      Program is the shell program invoked for the user.</para>
+    <para>The username is the user's login name. The e-password is the user's encrypted password
+      (actually, the system "hashes" the password rather than encrypting it, but this difference
+      does not concern us here). The UID is the user's ID number. The GID is the ID number of the
+      user's primary group. Info is any arbitrary information about the user that the system
+      administrator wants to record. Typically, the user's full name and office phone extension go
+      here. Directory is the user's home directory&#x2014;the working directory the user will have
+      when they first log in. Program is the shell program the system invokes for the user.</para>
 
     <para>For example, here is a typical <filename>/etc/passwd</filename> entry:</para>
 
@@ -450,17 +448,18 @@ bin:*:2:2::/bin:/bin/sh
       normally deals with user ID numbers, and most utilities use <filename>/etc/passwd</filename>
       to convert those numbers into usernames when possible.</para>
 
-    <para>The GID specified in the <filename>/etc/passwd</filename> file is the user's primary
-      group. However, users can be in several other groups as well. The groups that exist on the
-      system are defined by the file <filename>/etc/group</filename>. Here is its format:</para>
+    <para>The GID in the <filename>/etc/passwd</filename> file specifies the user's primary group.
+      However, users can be in several other groups as well. The file
+        <filename>/etc/group</filename> defines the groups that exist on the system. Here is its
+      format:</para>
 
     <literallayout class="monospaced">
 group-name:e-password:GID:logname-list
 </literallayout>
 
-    <para>The group-name is the name of the group. The e-password is not used. The GID is the ID
-      number of the group. The logname-list is a list of lognames that represent the membership of
-      the group.</para>
+    <para>The group-name is the name of the group. The system does not use the e-password. The GID
+      is the ID number of the group. The logname-list is a list of lognames that represent the
+      membership of the group.</para>
 
     <para>Every process that runs on a Unix system has two UID numbers associated with it. The
       "real" UID is the ID number of the user that launched the process (directly or indirectly).
@@ -475,7 +474,7 @@ group-name:e-password:GID:logname-list
       number associated with the real UID in the <filename>/etc/passwd</filename> file. Every
       process also has an effective GID that is normally the same as the real GID. In addition,
       every process has an associated group access list that defines the GIDs of all the groups that
-      the process is a member of. Normally, the group access list is taken from the
+      the process is a member of. Normally, the system takes the group access list from the
         <filename>/etc/group</filename> file at login time.</para>
 
     <para>Every file and directory has a group association. This group is usually the effective GID
@@ -488,10 +487,10 @@ group-name:e-password:GID:logname-list
     <title>File Permissions</title>
 
     <para>Each file and directory has a set of nine permission bits associated with it. You can see
-      these bits by doing an <command>ls -l</command> command. The nine bits are grouped into three
-      sets of three. The first three pertain to the user who owns the file. The middle three pertain
-      to users in the same group as the file (but who do not own the file). The final three pertain
-      to all other users. The possible permissions are read (r), write (w), and execute (x). Thus a
+      these bits by doing an <command>ls -l</command> command. The nine bits form three sets of
+      three. The first three pertain to the user who owns the file. The middle three pertain to
+      users in the same group as the file (but who do not own the file). The final three pertain to
+      all other users. The possible permissions are read (r), write (w), and execute (x). Thus a
       file's permissions might be:</para>
 
     <literallayout class="monospaced">
@@ -502,14 +501,14 @@ rwxr-x---
       as the file can read and execute it, but not write to it. Everybody else has no access to the
       file.</para>
 
-    <para>When you talk about a file's permissions (or "mode," as it's often called), you often use
-      a three-digit octal number to represent the permission bits. For example:</para>
+    <para>When you talk about a file's permissions (or "mode," as people often call it), you often
+      use a three-digit octal number to represent the permission bits. For example:</para>
 
     <literallayout class="monospaced">
 rwxr-x---    Mode = 750 (111,101,000)
 </literallayout>
 
-    <para>Here are some common permissions as applied to files:</para>
+    <para>Here are some common permissions for files:</para>
 
     <literallayout class="monospaced">
 rwxrwxrwx         (777) Everybody can do anything.
@@ -570,8 +569,8 @@ rw-r-----         (640) Not a program. Group has access.
     <title>The Superuser</title>
 
     <para>Most multi-user systems have a special user for whom security restrictions do not apply.
-      On Unix systems, this user (almost) always has the username "root." Informally, root is
-      referred to as "the superuser."</para>
+      On Unix systems, this user (almost) always has the username "root." Informally, people call
+      root "the superuser."</para>
 
     <para>The superuser can manipulate any file or directory regardless of its permissions, change
       permissions on any file, change the UID or GID on any file, modify /etc/passwd, terminate any
@@ -586,8 +585,8 @@ rw-r-----         (640) Not a program. Group has access.
       vacation, the superuser can kill it.</para>
 
     <para>If you are the system administrator on a Unix system, absolutely never forget the
-      superuser password! Without the superuser password, nothing of significance can be done to
-      reconfigure the system. In a short time, the system becomes useless and must be reinstalled
+      superuser password! Without the superuser password, you cannot do anything of significance to
+      reconfigure the system. In a short time, the system becomes useless and you must reinstall it
       from scratch.</para>
 
   </section>
@@ -596,14 +595,14 @@ rw-r-----         (640) Not a program. Group has access.
     <title>Set-UID and Set-GID Programs</title>
 
     <para>Since normal users cannot write to /etc/passwd, you might wonder how a normal user can
-      change their password. The "passwd" program used to change passwords has to write to
+      change their password. The "passwd" program that users run to change passwords has to write to
       /etc/passwd, after all.</para>
 
     <para>When the passwd program executes, its real UID is that of the user who invoked it.
       However, its effective UID is that of the superuser. Thus, while passwd is executing, it has
       the privilege of the superuser. This is because passwd is a "set-UID" program owned by root.
-      When a set-UID program runs, its effective UID is set to that of its owner and not to that of
-      its invoker.</para>
+      When a set-UID program runs, the system sets its effective UID to that of its owner and not to
+      that of its invoker.</para>
 
     <para>Many system programs are set-UID. For example, the login program has to have superuser
       privilege. It must set the real and effective UID of the user's new shell to the correct
@@ -627,10 +626,10 @@ r-sr-xr-x      root      other    passwd
       executes the program, they have my rights, and the program can read my grade book file on
       their behalf.</para>
 
-    <para>Similarly, programs can be set-GID. In that case, when they start executing, their
-      effective GID is set to the group associated with the program and not the real GID of the
+    <para>Similarly, programs can be set-GID. In that case, when they start executing, the system
+      sets their effective GID to the group associated with the program and not the real GID of the
       invoker. For example, VTC3 could write a set-GID program that has the rights of the club but
-      that could be executed by any user.</para>
+      that any user could execute.</para>
 
     <para>Set-GID programs are not as common as set-UID programs.</para>
 
