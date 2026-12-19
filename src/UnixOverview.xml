@@ -27,7 +27,12 @@
     </legalnotice>
     <abstract>
       <para>This book contains an overview of the Unix operating system from a user's perspective.
-        It is intended to support beginning students of Unix at Vermont State University.</para>
+        It is intended to support beginning students of Unix, especially those at <link
+          xlink:href="https://vermontstate.edu/"/>Vermont State University. As of this writing
+        (2026) most people using Unix are using a Unix-like system such as Linux or macOS. This
+        document is intended to cover both of those systems and any similar Unix or Unix-like
+        environments. In this document I use "Unix" generically to include all of these systems. I
+        am not intended to reference any particular brand or trademark.</para>
     </abstract>
   </info>
 

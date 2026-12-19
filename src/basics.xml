@@ -10,10 +10,10 @@
     <title>Introduction</title>
 
     <para>In this section, I describe several important concepts that should be familiar to all Unix
-      users. In later sections, I describe some common Unix utilities and the standard Unix shell
-      program (the Bourne Shell). I assume you are familiar with Windows. Note that the Unix
-      community typically uses the word "directory" where the Windows community uses the word
-      "folder."</para>
+      users. In later sections, I describe some common Unix utilities and the Unix shell program. I
+      assume you are familiar with Windows. Note that the Unix community typically uses the word
+      "directory" to describe a container of files where the Windows community typically uses the
+      word "folder." However, both terms are often used by both groups.</para>
 
     <!-- I need more here. I should say a few words about Unix in general. -->
 
@@ -23,37 +23,51 @@
   <section>
     <title>Terminals, Hosts, and All That</title>
 
-    <para>A legacy Unix system assumes it will be supporting many users via serial terminals. Such
-      terminals are normally dumb devices that provide a text mode display and a simple keyboard. A
-      Unix system may have many such devices connected to it simultaneously. Some of the connections
-      may be direct serial connections, while other connections may be via modems.</para>
+    <para>A legacy Unix system assumes it will interact with each user via a
+        <firstterm>terminal</firstterm>. Terminals are normally dumb devices that provide a text-
+      mode display and a simple keyboard, often without a mouse. A Unix system, which we will call a
+        <firstterm>host</firstterm>, may have many such terminals connected to it simultaneously.
+      Some of the connections may be direct serial connections to the machine itself, while other
+      connections may be via modems and phone lines.</para>
 
     <para>Since Unix supports dumb terminals, the standard Unix utility programs are strictly
       command-line-oriented. They do not use graphics or full-screen menus. Furthermore, they
-      typically do not understand "function keys" or other extended keys since such keys are not
+      typically do not understand "function keys" or other extended keys, since such keys are not
       available on all terminals. In addition, most of the standard Unix utility programs are not
-      very wordy. In part, this is the Unix tradition, but in an environment where people use slow
-      serial connections, it also helps make the system feel more responsive.</para>
+      very wordy. In part, this is the Unix tradition, and in part, this makes the utilities easier
+      to combine in scripts, but in an environment where people use slow serial connections, it also
+      helps make the system feel more responsive.</para>
 
     <para>People often see the rather drab user interface that the standard Unix utilities present
       as a negative aspect of using Unix. On the positive side, however, the utilities can be very
-      quick to use once you know them, and they will work from almost any kind of terminal. In fact,
-      some special "escape sequences" have been standardized to allow programs to do rudimentary
-      graphics on a wide variety of terminal devices. Such programs work as well for dial-in users
-      as for direct users.</para>
+      quick to use once you know them, and they will work from any kind of terminal. In fact, some
+      special "escape sequences" have been standardized that programs can print to do rudimentary
+      graphics on a wide variety of terminal devices. These escape sequences are not displayed
+      directly, but instead perform functions such as changing color or positioning the
+      cursor.</para>
 
-    <para>More complex terminal-based applications typically consult a database of terminal
-      characteristics stored on the system so that they can take maximum advantage of whatever
-      features the terminal supports. Many terminals do have function keys and arrow keys, for
-      example, and some applications will be able to use them if they are available.</para>
+    <para>More complex terminal applications typically consult a database of terminal
+      characteristics that are stored on the system. This allows those applications to take maximum
+      advantage of whatever features the terminal supports. For example, many terminals do have
+      function keys and arrow keys, and some applications will be able to use them if they are
+      available.</para>
+
+    <para>Modern systems often have command-line utilities that can take advantage of the more
+      expansive features of modern text-mode terminals. They may use a very wide range of colors
+      (perhaps millions of different colors), a large character set based on Unicode that includes
+      many symbols as well as traditional Latin letters, and support a mouse even in an otherwise
+      text-only environment. How well this works depends on the capabilities of the terminal, how it
+      is configured, and, of course, on having utilities that know how to take advantage of those
+      features.</para>
 
     <para>It is important to understand the difference between a Unix system supporting multiple
       terminal sessions and a local area networked file server. When a network uses a file server,
-      the workstations are fully functional computers. The central machine merely serves as a
-      glorified disk. All the programs one runs actually execute on the workstations. In contrast,
-      with a Unix system supporting terminal sessions, the terminals are dumb. They do not run any
-      of the programs. The one central machine runs all the programs. It exchanges only the screen
-      output and the keyboard input with the terminals.</para>
+      each <firstterm>workstation</firstterm> is a fully functional computer. The central machine
+      merely serves as a glorified storage device. All the programs one runs actually execute on the
+      workstation. In contrast, with a Unix system supporting terminal sessions, the terminals are
+      dumb. They do not run any of the programs. All programs run on the central machine. That
+      machine exchanges only the screen output and the keyboard (and potentially mouse) input with
+      the terminals.</para>
 
     <para>To make matters more confusing, people can also run Unix systems as file servers in
       addition to their traditional role of supporting terminals. The Unix world commonly uses a
@@ -70,36 +84,61 @@
       addition, some terminal programs allow you to interact with several different hosts at once
       (or the same host as several different users).</para>
 
-    <para>Of course, most Unix machines have a keyboard and monitor connected directly to them. This
-      is what a personal computer user would expect. However, the traditional multi-user serial host
-      does not normally need any kind of built-in keyboard or monitor. All interaction done with
-      such a system is done via a dumb terminal. The advantage of using a display device that's
-      directly connected to the machine is that it offers very high-speed display capability. In
-      general, however, only one person can use it. Nevertheless, when high-speed displays exist,
-      real graphics become possible. In contrast, slow serial connections cannot normally support
-      graphics. There's just too much information to transfer to the display.</para>
+    <para>Also, today people rarely connect to a Unix host using a serial connection. It is much
+      more common to connect over the network using a protocol such as the Secure Shell Protocol
+      (SSH) or, rarely today, Telnet. In this case, the terminal emulator programs users run are
+      sometimes called clients. For example, Termius is a well-known commercial SSH client that runs
+      on Windows and macOS. There are many other SSH clients with varying capabilities.</para>
 
-    <para>Some time ago, MIT devised a standard way of sending graphics information to specialized
+    <para>The network allows multiple users to connect to the same Unix host using the same cable
+      infrastructure. It also allows high-speed file transfers over the network to and from the
+      user's terminal client. Despite these advancements, the Unix host still regards each
+      connection as a separate terminal session with many of the same concerns: detecting the
+      terminal type, using escape sequences, and catering to each terminal's (or terminal
+      emulator's) unique feature set.</para>
+
+    <para>Of course, most Unix machines also have a keyboard and monitor connected directly to them.
+      The directly connected hardware is usually called the <firstterm>console</firstterm>. If the
+      console's display is a high-quality graphical display, the system can be configured to show a
+      full-featured graphical user interface (GUI) on the console. However, this is not required,
+      and some Unix systems, particularly those used primarily as servers, do not have a GUI console
+      in order to save memory and storage space on the system. Many rack-mounted servers have no
+      keyboard or display connected to them at all and are run <firstterm>headless</firstterm>, with
+      access only via terminal sessions over the network.</para>
+
+    <para>The console of a machine serves another important purpose: It gives you access to the
+      machine before and during its boot sequence, before the network is functional and the SSH
+      software is up and running. In cases where the machine is experiencing issues, you might need
+      to access the console to diagnose and repair those issues.</para>
+
+    <para>Some time ago, MIT devised a standard way of sending graphical information to specialized
       "smart" terminals. Instead of sending data about every bit to draw, programs send graphics
-      commands. In essence, these graphics commands are glorified escape sequences. Of course, the
-      terminal has to be prepared to interpret these commands by running software called an "X
-      server." As a result, the terminal requires a powerful CPU of its own with lots of memory. The
-      MIT system is called the "X Window System." It has become a standard in the Unix
-      environment.</para>
+      commands in a standard format. Of course, the terminal has to be prepared to interpret those
+      commands. It can do so by running software called an <firstterm>X server</firstterm>. This
+      requires a powerful CPU of its own with lots of memory. The MIT system is called the "X Window
+      System" and terminals that know how to talk over the network using the "X Protocol" are called
+      "X terminals." It has become a standard in the Unix environment.</para>
 
-    <para>If you have an X terminal, your terminal can understand the graphics information that "X
-      client programs" running on the host send to it. The X terminal correctly handles the output
-      from many client programs at once. Thus, you can run multiple client programs on your host and
-      display their output simultaneously on your X terminal. In fact, if your X terminal is on a
-      network, you can run client programs on several hosts at once and display the output of all of
-      them on the same X terminal. Hosts that support the X window system have a client program that
-      will act like a simple serial terminal (e.g., xterm). Thus, you can still run old-style
-      programs on your fancy X terminal simply by establishing one or more of these pseudo-terminal
-      sessions.</para>
+    <para>Take note that in the X Window System, the roles of client and server are reversed from
+      what you might usually expect. The X clients are programs that run on the remote, central
+      host. Those clients communicate with X servers running on X terminals in front of the users.
+      The clients are using the display, keyboard, and mouse services provided by the X
+      servers.</para>
+
+    <para>Your X terminal correctly handles the output from many client programs at once even if
+      they have overlapping windows. You can run multiple client programs on different hosts and
+      display their outputs simultaneously on your X terminal. Hosts that support the X Window
+      System have a client program that will act like a simple terminal (e.g.,
+        <command>xterm</command>). Thus, you can still run old-style programs on your fancy X
+      terminal simply by establishing one or more of these pseudo-terminal sessions.</para>
 
     <para>Just as personal computers can run serial terminal emulators, you also can buy X server
-      software for personal computers. X servers are available for Windows, MacOS, and OS/2. Some
-      are commercial products, but you can also download free X servers.</para>
+      software for personal computers. X servers are available for both Windows and macOS. Some are
+      commercial products, but you can also download free X servers. Setting up and configuring
+      these graphical environments is outside the scope of this tutorial. Here I will assume you are
+      interacting with your Unix host using a terminal, and it won't matter if you are using a real
+      terminal via a serial connection, a terminal emulator via SSH, or running an
+        <command>xterm</command> instance inside an X Windows environment.</para>
 
   </section>
 
