@@ -10,7 +10,7 @@
     (hereafter simply called "the shell"). Note that although the Bourne Shell is the standard
     command processor on many Unix systems, it is possible to use other shells under Unix. Three of
     the more popular alternatives are the C Shell (<command>csh</command>), the Korn Shell
-      (<command>ksh</command>), and the Bourne Again Shell (<command>bash</command>). Of these, the
+    (<command>ksh</command>), and the Bourne Again Shell (<command>bash</command>). Of these, the
     Korn Shell and the Bourne Again Shell are upwardly compatible with the Bourne Shell. It is also
     possible to use the Bourne Shell under other operating systems. For example, Windows
     implementations of the Bourne Shell exist. This document assumes you are using the shell under
@@ -112,8 +112,8 @@ $
 </screen>
 
     <para>You can get a list of all the shell variables currently defined with the
-        <command>set</command> command. To remove the definition of a shell variable, use the
-        <command>unset</command> command. For example:</para>
+      <command>set</command> command. To remove the definition of a shell variable, use the
+      <command>unset</command> command. For example:</para>
 
     <screen>
 $ unset NAME
@@ -144,7 +144,7 @@ $
 </screen>
 
     <para>Here, the shell knows the <literal>$</literal> only applies to the text BACKUP. The
-        <literal>/</literal> character must terminate the name of the shell variable.</para>
+      <literal>/</literal> character must terminate the name of the shell variable.</para>
 
     <para>If you want to put the expansion of a shell variable right next to other letters, you can
       enclose the name of the shell variable inside a <literal>{...}</literal> pair. For
@@ -163,8 +163,8 @@ $
 
     <para>Normally, when you run a program, the shell variables you've defined in your login shell
       are not present in the child program. Try defining a distinctive shell variable. Type
-        <command>set</command> to verify its existence. Next, type <command>sh</command> at the
-      prompt to run another shell. Type <command>set</command> to see that the shell variable you
+      <command>set</command> to verify its existence. Next, type <command>sh</command> at the prompt
+      to run another shell. Type <command>set</command> to see that the shell variable you
       previously created is not present. Type <command>exit</command> to terminate the second
       shell.</para>
 
@@ -225,7 +225,7 @@ $
             <entry>The absolute path to your home directory. By using this in a script, many
               different users can execute the script and yet have distinct files created or
               processed. For example, a script might keep a configuration file in
-                <filename>$HOME/config</filename>. This location is unique for every user.</entry>
+              <filename>$HOME/config</filename>. This location is unique for every user.</entry>
           </row>
 
           <row>
@@ -407,10 +407,10 @@ $ rm "$NAME's File"
 
     <para>Quoting is very important when using programs that process commands containing the very
       same characters treated in a special way by the shell. For example, the
-        <command>grep</command> command expects its first argument to be a regular expression.
-      Regular expressions use many unusual characters. Thus it is commonly necessary to quote the
-      first argument to <command>grep</command>. It is often done even when not necessary just out
-      of habit. For example:</para>
+      <command>grep</command> command expects its first argument to be a regular expression. Regular
+      expressions use many unusual characters. Thus it is commonly necessary to quote the first
+      argument to <command>grep</command>. It is often done even when not necessary just out of
+      habit. For example:</para>
 
     <screen>
 $ grep '^A.*Z$' afile.txt
@@ -559,8 +559,8 @@ $ rm memo?
 
     <para>The shell will produce a list of file names that start with <filename>memo</filename> and
       have one additional character at the end of each name. Thus, the file
-        <filename>memo_list</filename> would not be matched, while <filename>memox</filename> would
-      be matched.</para>
+      <filename>memo_list</filename> would not be matched, while <filename>memox</filename> would be
+      matched.</para>
 
     <para>You could also do:</para>
 
@@ -569,8 +569,8 @@ $ rm memo[123]
 </screen>
 
     <para>Here the shell will only match the names <filename>memo1</filename>,
-        <filename>memo2</filename>, or <filename>memo3</filename> (if they exist). The file
-        <filename>memox</filename> would be spared.</para>
+      <filename>memo2</filename>, or <filename>memo3</filename> (if they exist). The file
+      <filename>memox</filename> would be spared.</para>
 
     <para>Finally, you could do:</para>
 
@@ -631,7 +631,7 @@ $ prog &lt;bfile.txt &gt;afile.txt
 </screen>
 
     <para>The I/O redirection part of the command line is not sent to the program. As far as
-        <command>prog</command> is concerned in the examples above, it is being executed with no
+      <command>prog</command> is concerned in the examples above, it is being executed with no
       arguments. If <command>prog</command> wants arguments, they can be put on the command line
       anywhere relative to the I/O redirection operators. For example:</para>
 
@@ -686,7 +686,7 @@ $
 </screen>
 
     <para>The '^D' (control+D) causes the terminal to generate an EOF character. Notice how
-        <command>grep</command> printed out lines that contained the string 'Peter.'</para>
+      <command>grep</command> printed out lines that contained the string 'Peter.'</para>
 
     <para>The shell allows you to direct the standard output of one program into the standard input
       of another. This is done with the pipe operator '|'. This ability, coupled with the behavior
@@ -771,8 +771,8 @@ $ prog1 &amp;&amp; prog2
 
     <para>Here <command>prog1</command> is executed first. If <command>prog1</command> returns a
       status code of zero, <command>prog2</command> is executed. On the other hand, if
-        <command>prog1</command> fails, <command>prog2</command> is not attempted. The overall
-      command stops after the first failed program.</para>
+      <command>prog1</command> fails, <command>prog2</command> is not attempted. The overall command
+      stops after the first failed program.</para>
 
     <para>You can also do:</para>
 
@@ -921,8 +921,8 @@ $
 </screen>
 
     <para>Many commands return a status code based on what they do. For example, the
-        <command>grep</command> command returns success if it finds at least one match.
-        <command>Grep</command> has an option which suppresses the printing of all matches (silent
+      <command>grep</command> command returns success if it finds at least one match.
+      <command>Grep</command> has an option which suppresses the printing of all matches (silent
       mode). At first, such an option seems silly. However, it allows <command>grep</command> to be
       used in an 'if' command cleanly. For example:</para>
 
@@ -934,7 +934,7 @@ $
 </screen>
 
     <para>By far, the program most often used with the 'if' command is a program named
-        <command>test</command>. <command>Test</command> simply makes a test and returns with an
+      <command>test</command>. <command>Test</command> simply makes a test and returns with an
       appropriate status. <command>Test</command> has many options.</para>
 
     <screen>
@@ -1058,7 +1058,7 @@ $
     <para>Finally, the shell provides a case statement (similar in concept to C's switch statement).
       Here is its syntax:</para>
 
-    <programlisting>
+    <programlisting language="bourne">
 case test-string in
   pattern-1)
     commands;;
@@ -1075,7 +1075,7 @@ esac
       wildcard matching syntax within the patterns. For example, suppose the following appeared in a
       script:</para>
 
-    <programlisting>
+    <programlisting language="bourne">
 echo "Enter your response: \c"
 read Response junk
 
@@ -1096,7 +1096,7 @@ esac
     <para>In addition, you can join several patterns with a logical OR operator (|). For
       example:</para>
 
-    <programlisting>
+    <programlisting language="bourne">
 case $Response in
   yes | Yes)
     echo "You said YES!";;
@@ -1146,7 +1146,7 @@ $ expr "10 / ( 2 + 3 )"
     <para>Normally <command>expr</command> is used inside scripts. For example, to increment the
       numeric value stored in the shell variable 'COUNT', do this:</para>
 
-    <programlisting>
+    <programlisting language="bourne">
 $ COUNT=`expr $COUNT + 1`
 </programlisting>
 
@@ -1188,7 +1188,7 @@ $
     <para>Many scripts consist of several functions together with a small main body. Remember that
       shell functions are not executed when they are loaded. For example:</para>
 
-    <programlisting>
+    <programlisting language="bourne">
 Initialize(){
   #...
   #...
@@ -1218,7 +1218,7 @@ Clean_Up
     <para>You can use shell functions to simulate aliases or commands from other operating
       systems.</para>
 
-    <programlisting>
+    <programlisting language="bourne">
 cls(){
   echo "\033[2J"
 }
@@ -1250,7 +1250,7 @@ sendall(){
     <para>To really understand how the shell works, you need to see it in action. What follows is a
       simple example of a real shell script. See if you can understand how it works.</para>
 
-    <programlisting>
+    <programlisting language="bourne">
 #!/bin/sh
 #############################################################################
 # FILE        : process

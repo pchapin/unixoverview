@@ -24,10 +24,10 @@
     <title>Terminals, Hosts, and All That</title>
 
     <para>A legacy Unix system assumes it will interact with each user via a
-        <firstterm>terminal</firstterm>. Terminals are normally dumb devices that provide a text-
-      mode display and a simple keyboard, often without a mouse. A Unix system, which we will call a
-        <firstterm>host</firstterm>, may have many such terminals connected to it simultaneously.
-      Some of the connections may be direct serial connections to the machine itself, while other
+      <firstterm>terminal</firstterm>. Terminals are normally dumb devices that provide a text- mode
+      display and a simple keyboard, often without a mouse. A Unix system, which we will call a
+      <firstterm>host</firstterm>, may have many such terminals connected to it simultaneously. Some
+      of the connections may be direct serial connections to the machine itself, while other
       connections may be via modems and phone lines.</para>
 
     <para>Since Unix supports dumb terminals, the standard Unix utility programs are strictly
@@ -129,8 +129,8 @@
       they have overlapping windows. You can run multiple client programs on different hosts and
       display their outputs simultaneously on your X terminal. Hosts that support the X Window
       System have a client program that will act like a simple terminal (e.g.,
-        <command>xterm</command>). Thus, you can still run old-style programs on your fancy X
-      terminal simply by establishing one or more of these pseudo-terminal sessions.</para>
+      <command>xterm</command>). Thus, you can still run old-style programs on your fancy X terminal
+      simply by establishing one or more of these pseudo-terminal sessions.</para>
 
     <para>Just as personal computers can run serial terminal emulators, you also can buy X server
       software for personal computers. X servers are available for both Windows and macOS. Some are
@@ -138,7 +138,7 @@
       these graphical environments is outside the scope of this tutorial. Here I will assume you are
       interacting with your Unix host using a terminal, and it won't matter if you are using a real
       terminal via a serial connection, a terminal emulator via SSH, or running an
-        <command>xterm</command> instance inside an X Windows environment.</para>
+      <command>xterm</command> instance inside an X Windows environment.</para>
 
   </section>
 
@@ -150,7 +150,7 @@
       this shell program that prints the prompt and interprets your commands. The login program also
       sets your working directory to your <firstterm>home directory</firstterm>. Each user's home
       directory might be named something like
-        <filename>/home/<replaceable>username</replaceable></filename>, where "username" is that
+      <filename>/home/<replaceable>username</replaceable></filename>, where "username" is that
       user's username.</para>
 
     <para>Although it's not necessary, it is traditional to make a user's home directory have the
@@ -159,7 +159,7 @@
       (this is old-fashioned). On other systems, it might be under <filename>/home</filename>. On
       very large systems, there might be a directory for each letter of the alphabet with home
       directories under each as appropriate. For example, <systemitem class="username"
-        >jjones</systemitem>'s home directory might be <filename>/users/j/jjones</filename>. This
+      >jjones</systemitem>'s home directory might be <filename>/users/j/jjones</filename>. This
       approach keeps the number of home directories in any one directory relatively small.</para>
 
     <para>Also, when you log in, your shell program will execute one or more scripts of commands.
@@ -199,10 +199,9 @@
 
     <para>When you use a Unix system, there are several control characters that you should know. The
       precise characters you use depend on your terminal. You can change these mappings using the
-        <command>stty</command> program. Type <command>stty</command> at the prompt with no
-      arguments to view your current mappings. In the table below, the '^' character means you need
-      to press and hold the control key (often labeled as "ctrl") while pressing the following
-      letter.</para>
+      <command>stty</command> program. Type <command>stty</command> at the prompt with no arguments
+      to view your current mappings. In the table below, the '^' character means you need to press
+      and hold the control key (often labeled as "ctrl") while pressing the following letter.</para>
 
     <table frame="all">
       <title>Special Control Characters</title>
@@ -298,11 +297,11 @@ Unix   : /subdir/subdir/file.txt
     <para>Unix has no drive specifiers (no A:, C:, F:, etc.). Instead, all files on all disks appear
       to be under one directory tree. For example, files under the <filename>/floppy</filename>
       directory might actually be on the floppy disk. Thus, instead of using
-        <filename>A:...</filename> to refer to a file on the floppy disk, you use
-        <filename>/floppy/...</filename>. In other words, all files appear to be in the same file
+      <filename>A:...</filename> to refer to a file on the floppy disk, you use
+      <filename>/floppy/...</filename>. In other words, all files appear to be in the same file
       system even if, in reality, they are spread across multiple storage devices. As another
       example, manual files on a CD-ROM might appear under a directory such as
-        <filename>/archives/lib/manuals</filename>.</para>
+      <filename>/archives/lib/manuals</filename>.</para>
 
     <para>This is usually much easier for users to understand. Instead of having to remember both
       which directory and which disk contain a file, the user must just remember the directory name.
@@ -311,8 +310,8 @@ Unix   : /subdir/subdir/file.txt
       on the disks without the users even knowing what has happened.</para>
 
     <para>Traditional Unix file names are case-sensitive. That is, the names
-        <filename>xyz</filename>, <filename>XYZ</filename>, and <filename>Xyz</filename> all refer
-      to different files. Conventionally, most file names are in lowercase. The maximum number of
+      <filename>xyz</filename>, <filename>XYZ</filename>, and <filename>Xyz</filename> all refer to
+      different files. Conventionally, most file names are in lowercase. The maximum number of
       characters a system allows in a file name varies from system to system. However, it is
       typically 252 or more. Technically, all characters are allowed in a file name except for the
       slash character and the null character. You could name a file
@@ -321,15 +320,15 @@ Unix   : /subdir/subdir/file.txt
 
     <para>The macOS system is a little different. If you use the default file systems there, they
       are "case insensitive" but "case preserving." This means the names
-        <filename>notes.txt</filename> and <filename>Notes.txt</filename> refer to the same file
-      (case insensitive), but when you create a file using a specific casing, it is recorded with
-      that casing (case preserving). That is, if you create a file named
-        <filename>NoTES.tXt</filename>, that is how it will show up in the file system. You can
-      still refer to it as <filename>notes.txt</filename>, however.</para>
+      <filename>notes.txt</filename> and <filename>Notes.txt</filename> refer to the same file (case
+      insensitive), but when you create a file using a specific casing, it is recorded with that
+      casing (case preserving). That is, if you create a file named <filename>NoTES.tXt</filename>,
+      that is how it will show up in the file system. You can still refer to it as
+      <filename>notes.txt</filename>, however.</para>
 
     <para>The situation with macOS can create some portability problems and confusing side effects.
       For example, a directory on Linux that contains two different files
-        <filename>notes.txt</filename> and <filename>NOTES.TXT</filename> can't be copied to a Mac
+      <filename>notes.txt</filename> and <filename>NOTES.TXT</filename> can't be copied to a Mac
       system as-is because two files with names differing only by case can't exist in the same
       directory under macOS. However, they can be treated distinctly in a truly case-sensitive file
       system such as the ones used by default on Linux.</para>
@@ -341,16 +340,16 @@ Unix   : /subdir/subdir/file.txt
 
     <para>Unix does not assign any special significance to file extensions. In contrast, Windows
       requires, for example, that all executable files have a <filename>.exe</filename> or a
-        <filename>.com</filename> extension (this is an oversimplification for modern Windows
+      <filename>.com</filename> extension (this is an oversimplification for modern Windows
       systems). Unix has no similar requirement; most executable files have no extension. Note that
       some programs require certain extensions in the names of their data files, but that's an
       application issue and not an operating system requirement.</para>
 
     <para>If a file name starts with a '.' character, the Unix file listing program,
-        <command>ls</command>, will not display it unless explicitly directed to do so. Such files
-      are said to be "hidden" files. They are not really hidden. You can manipulate them exactly
-      like other files. However, to see them in a directory listing, you must invoke
-        <command>ls</command> with the <command>-a</command> option. Also, most programs that scan
+      <command>ls</command>, will not display it unless explicitly directed to do so. Such files are
+      said to be "hidden" files. They are not really hidden. You can manipulate them exactly like
+      other files. However, to see them in a directory listing, you must invoke
+      <command>ls</command> with the <command>-a</command> option. Also, most programs that scan
       over directories skip the "dot files" unless you tell them otherwise. Hidden dot files are
       useful for configuration files and other files that have to be around but that you don't want
       cluttering up your directory listing.</para>
@@ -366,12 +365,12 @@ Unix   : /subdir/subdir/file.txt
 </literallayout>
 
     <para>These fully elaborated names (that contain all the directories, etc.) are called
-        <firstterm>absolute pathnames</firstterm>.</para>
+      <firstterm>absolute pathnames</firstterm>.</para>
 
     <para>At any given moment, a program has a <firstterm>working directory</firstterm> or
-        <firstterm>default directory</firstterm>. You can specify files more easily by using
-      relative pathnames that start at the working directory. <emphasis>Relative pathnames never
-        start with a slash; absolute pathnames always do</emphasis>. For example:</para>
+      <firstterm>default directory</firstterm>. You can specify files more easily by using relative
+      pathnames that start at the working directory. <emphasis>Relative pathnames never start with a
+      slash; absolute pathnames always do</emphasis>. For example:</para>
 
     <literallayout class="monospaced">
 afile.txt                In the working directory.
@@ -397,7 +396,7 @@ $ cp ../*.txt .
 
     <para>This copies all files matching <command>*.txt</command> from the parent directory (note
       the use of <filename>..</filename>) to the working directory as denoted by the
-        <filename>.</filename> character.</para>
+      <filename>.</filename> character.</para>
 
     <para>In general, you use an absolute pathname whenever you aren't sure what the working
       directory is. For example, absolute pathnames are common in shell scripts since the author of
@@ -408,13 +407,12 @@ $ cp ../*.txt .
 
     <para>As with Windows, there is no obvious way to determine if a name is the name of a
       subdirectory or the name of a file. For example, faced with a name such as
-        <filename>/abc/def/ghi</filename>, you can't tell by looking at it if
-        <filename>ghi</filename> is a file or a directory. Some commands operate differently
-      depending on whether you give them the name of a file or of a directory. These commands must
-      refer to the disk to determine this information. They cannot tell by looking at the name
-      itself. It is common for directory names to lack extensions, but some files, particularly
-      executable files, are often extensionless. It is also possible, though rare, for a directory
-      name to include an extension.</para>
+      <filename>/abc/def/ghi</filename>, you can't tell by looking at it if <filename>ghi</filename>
+      is a file or a directory. Some commands operate differently depending on whether you give them
+      the name of a file or of a directory. These commands must refer to the disk to determine this
+      information. They cannot tell by looking at the name itself. It is common for directory names
+      to lack extensions, but some files, particularly executable files, are often extensionless. It
+      is also possible, though rare, for a directory name to include an extension.</para>
 
   </section>
 
@@ -448,14 +446,14 @@ $ emacs afile.txt
       behalf.</para>
 
     <para>What of the user's shell? In fact, it is a child of a special process called
-        <command>init</command>. The <command>init</command> process is the first process that runs
-      on a Unix machine. The kernel starts it when the system boots. It is the only process the
-      kernel ever starts. Init reads certain files to configure itself and then it spawns a shell to
+      <command>init</command>. The <command>init</command> process is the first process that runs on
+      a Unix machine. The kernel starts it when the system boots. It is the only process the kernel
+      ever starts. Init reads certain files to configure itself and then it spawns a shell to
       execute some scripts that typically reside in the <filename>/etc</filename> directory. These
       scripts perform the bulk of the system startup activities.</para>
 
     <para>Once the shell has processed the startup scripts, <command>init</command> spawns a
-        <command>getty</command> process for every serial terminal on the system. A text file stores
+      <command>getty</command> process for every serial terminal on the system. A text file stores
       information about all these terminals. The <command>getty</command> process displays "login:"
       on the terminal and waits for a user to come along.</para>
 
@@ -468,7 +466,7 @@ $ emacs afile.txt
     <para>The startup scripts typically also start <command>inetd</command>, the Internet daemon
       program. This program listens to the network waiting for various types of requests. If a
       remote user runs a telnet program, <command>inetd</command> picks up the request and spawns
-        <command>telnetd</command> to handle it. The program <command>telnetd</command> then
+      <command>telnetd</command> to handle it. The program <command>telnetd</command> then
       constructs a virtual terminal session, accepts the user's login, and attaches the appropriate
       shell to the virtual terminal. The <command>inetd</command> process is also responsible for
       spawning <command>ftpd</command>, <command>fingerd</command>, and other daemon programs as
@@ -524,7 +522,7 @@ bin:*:2:2::/bin:/bin/sh
 
     <para>The GID in the <filename>/etc/passwd</filename> file specifies the user's primary group.
       However, users can be in several other groups as well. The file
-        <filename>/etc/group</filename> defines the groups that exist on the system. Here is its
+      <filename>/etc/group</filename> defines the groups that exist on the system. Here is its
       format:</para>
 
     <literallayout class="monospaced">
@@ -549,7 +547,7 @@ group-name:e-password:GID:logname-list
       process also has an effective GID that is normally the same as the real GID. In addition,
       every process has an associated group access list that defines the GIDs of all the groups that
       the process is a member of. Normally, the system takes the group access list from the
-        <filename>/etc/group</filename> file at login time.</para>
+      <filename>/etc/group</filename> file at login time.</para>
 
     <para>Every file and directory has a group association. This group is usually the effective GID
       of the process that created the file. However, under some circumstances, the GID of a file may
@@ -604,7 +602,7 @@ rw-r-----         (640) Not a program. Group has access.
             <entry>r</entry>
 
             <entry>You can read the directory. You need this to get a directory listing with the
-                <command>ls</command> command.</entry>
+              <command>ls</command> command.</entry>
 
           </row>
 

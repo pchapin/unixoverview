@@ -7,10 +7,7 @@
   <info>
     <title>Unix Overview</title>
     <author>
-      <personname>
-        <firstname>Peter</firstname>
-        <surname>Chapin</surname>
-      </personname>
+      <personname> <firstname>Peter</firstname> <surname>Chapin</surname> </personname>
       <affiliation>
         <orgname>Vermont State University</orgname>
         <orgdiv>Computer Information Systems Department</orgdiv>
@@ -22,13 +19,13 @@
     </copyright>
     <legalnotice>
       <para>Except where otherwise noted, this work is licensed under the <link
-          xlink:href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
-          Attribution-ShareAlike 4.0 International License</link>.</para>
+        xlink:href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+        Attribution-ShareAlike 4.0 International License</link>.</para>
     </legalnotice>
     <abstract>
       <para>This book contains an overview of the Unix operating system from a user's perspective.
         It is intended to support beginning students of Unix, especially those at <link
-          xlink:href="https://vermontstate.edu/">Vermont State University</link>. As of this writing
+        xlink:href="https://vermontstate.edu/">Vermont State University</link>. As of this writing
         (2026) most people using Unix are using a Unix-like system such as Linux or macOS. This
         document is intended to cover both of those systems and any similar Unix or Unix-like
         environments. In this document I use "Unix" generically to include all of these systems. I
