@@ -9,10 +9,6 @@
                         <String>enable.project.master.files.support</String>
                         <Boolean>true</Boolean>
                     </entry>
-                    <entry>
-                        <String>storage.level.scenario.associations</String>
-                        <Boolean>false</Boolean>
-                    </entry>
                 </serializableOrderedMap>
             </serialized>
         </options>
